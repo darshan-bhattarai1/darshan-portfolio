@@ -1166,6 +1166,9 @@ export default function Projects() {
             <span className="sr-only">Search projects</span>
             <input
               type="search"
+              id="project-search"
+              name="project-search"
+              autoComplete="off"
               className="w-full min-w-0 border-0 bg-transparent font-[inherit] text-xs text-white outline-none placeholder:text-white/40"
               placeholder="Search projects"
               value={query}
