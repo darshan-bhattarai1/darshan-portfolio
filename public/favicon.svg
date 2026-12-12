@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#09090d"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#dda9c2" stroke-opacity=".8" stroke-width="2"/>
+  <text x="32" y="43" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="-2" text-anchor="middle">DB</text>
+  <path d="m46 47 8-27" fill="none" stroke="#dda9c2" stroke-linecap="round" stroke-width="3"/>
+</svg>
