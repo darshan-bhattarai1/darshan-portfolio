@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -69,11 +70,55 @@ const developmentProjectPages = {
   },
 }
 
+const stripBrokenVgpuSourcemaps = {
+  name: 'strip-broken-vgpu-sourcemaps',
+  apply: 'serve',
+  enforce: 'pre',
+  load(id) {
+    const sourcePath = id.split('?')[0]
+    const isVgpuPackage =
+      id.includes('/node_modules/vgpu/') ||
+      id.includes('/node_modules/@vgpu/')
+    if (!isVgpuPackage || !sourcePath.endsWith('.js')) {
+      return null
+    }
+
+    const code = readFileSync(sourcePath, 'utf8')
+    const mapReference = code.match(/\/\/# sourceMappingURL=([^\r\n]+)\s*$/)
+    if (!mapReference || mapReference[1].startsWith('data:')) {
+      return null
+    }
+
+    const mapPath = resolve(dirname(sourcePath), mapReference[1])
+    if (!existsSync(mapPath)) {
+      return null
+    }
+
+    const sourceMap = JSON.parse(readFileSync(mapPath, 'utf8'))
+    const hasMissingSources = Array.isArray(sourceMap.sources) &&
+      sourceMap.sources.some((source, index) => {
+        const sourceContent = sourceMap.sourcesContent?.[index]
+        if (sourceContent !== undefined && sourceContent !== null) {
+          return false
+        }
+
+        return !existsSync(
+          resolve(dirname(mapPath), sourceMap.sourceRoot ?? '', source),
+        )
+      })
+
+    return hasMissingSources
+      ? code.replace(/\n?\/\/# sourceMappingURL=[^\r\n]*\s*$/, '')
+      : null
+  },
+}
+
 export default defineConfig({
   optimizeDeps: {
     exclude: ['vgpu', '@vgpu/wgsl/prepare'],
   },
   plugins: [
+    stripBrokenVgpuSourcemaps,
     react(),
     tailwindcss(),
     developmentProjectPages,

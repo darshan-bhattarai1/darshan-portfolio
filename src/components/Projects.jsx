@@ -110,6 +110,17 @@ const featuredProjects = [
     height: 1100,
   },
   {
+    id: "nk-gupta",
+    src: "/project-nk-gupta-preview.webp",
+    alt: "NK Gupta Stores' Action Flame cookware set shown in the enlarged product view",
+    label: "NK Gupta",
+    href: "https://nk-gupta-stores.vercel.app/products",
+    target: "_blank",
+    imageFit: "cover",
+    width: 1440,
+    height: 956,
+  },
+  {
     id: "nawajiwan",
     src: "/nawajiwan-project-preview.webp",
     alt: "Nawajiwan Vet & Pet Clinic's current website",
@@ -813,13 +824,13 @@ function ProjectCard({ project, index }) {
       {decorationsMounted && (
         <>
           <svg
-            className="project-draw-outline pointer-events-none absolute inset-0 z-[3] h-full w-full overflow-visible"
+            className="project-draw-outline pointer-events-none absolute inset-0 z-3 h-full w-full overflow-visible"
             viewBox="0 0 1000 600"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             <rect
-              className="project-card-outline fill-none [stroke:color-mix(in_srgb,var(--project-accent)_76%,white)] [stroke-dasharray:100] [stroke-dashoffset:100] [stroke-width:1.5px] [vector-effect:non-scaling-stroke] motion-safe:[.is-visible_&]:[animation:project-outline-write_4200ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:var(--reveal-delay,0ms)]"
+              className="project-card-outline fill-none stroke-[color-mix(in_srgb,var(--project-accent)_76%,white)] [stroke-dasharray:100] [stroke-dashoffset:100] stroke-[1.5px] [vector-effect:non-scaling-stroke] motion-safe:in-[.is-visible]:animate-[project-outline-write_4200ms_cubic-bezier(0.2,0.7,0.2,1)_both] [animation-delay:var(--reveal-delay,0ms)]"
               x="1"
               y="1"
               width="998"
@@ -896,20 +907,20 @@ function ProjectCard({ project, index }) {
           ))}
         </>
       )}
-      <div       className="project-card-content relative z-[1] p-[26px] [transform:translateZ(14px)] [transform-style:preserve-3d] [transition:transform_420ms_cubic-bezier(0.16,1,0.3,1)] max-[700px]:p-5 [.project-card.is-crew-building:hover_&]:[transform:translateZ(14px)]">
+      <div       className="project-card-content relative z-1 p-6.5 transform-[translateZ(14px)] transform-3d [transition:transform_420ms_cubic-bezier(0.16,1,0.3,1)] max-[700px]:p-5 [.project-card.is-crew-building:hover_&]:transform-[translateZ(14px)]">
         <div className="project-card-heading flex items-center justify-between gap-3">
           <p
-            className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/55"
+            className="font-mono text-[10px] uppercase tracking-widest text-white/55"
             data-project-build="type"
           >
             {project.category}
           </p>
           <span
-            className="project-status inline-flex shrink-0 items-center gap-[7px] font-mono text-[10px] uppercase tracking-[0.1em] [color:color-mix(in_srgb,var(--project-accent)_75%,white)]"
+            className="project-status inline-flex shrink-0 items-center gap-1.75 font-mono text-[10px] uppercase tracking-widest text-[color-mix(in_srgb,var(--project-accent)_75%,white)]"
             data-project-build="type"
           >
             <i
-              className="size-[6px] rounded-full bg-[var(--project-accent)] motion-safe:[animation:status-glow_2.8s_ease-in-out_infinite]"
+              className="size-1.5 rounded-full bg-(--project-accent) motion-safe:animate-[status-glow_2.8s_ease-in-out_infinite]"
               aria-hidden="true"
             />
             {project.status}
@@ -920,28 +931,28 @@ function ProjectCard({ project, index }) {
           data-project-build="type"
         >
           <span
-            className="project-title-face relative z-[1] bg-clip-text text-transparent [-webkit-text-stroke:0.75px_#543b26] [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.11)_0_1px,transparent_1px_6px),repeating-linear-gradient(90deg,rgba(67,47,29,0.18)_0_1px,transparent_1px_6px),linear-gradient(180deg,#e6d09f,#ad8350)] [background-size:8px_8px,8px_8px,100%_100%] [text-shadow:1px_1px_0_#f0d7a0,2px_2px_0_#d9b677,3px_3px_0_#c69b5e,4px_4px_0_#a97a47,5px_5px_0_#8a6038,6px_6px_0_#6c492e,7px_7px_0_#503a29,8px_8px_0_#3c3023,9px_9px_0_#2a251d,10px_10px_0_#1b1916]"
+            className="project-title-face relative z-1 bg-clip-text text-transparent [-webkit-text-stroke:0.75px_#543b26] bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.11)_0_1px,transparent_1px_6px),repeating-linear-gradient(90deg,rgba(67,47,29,0.18)_0_1px,transparent_1px_6px),linear-gradient(180deg,#e6d09f,#ad8350)] bg-size-[8px_8px,8px_8px,100%_100%] [text-shadow:1px_1px_0_#f0d7a0,2px_2px_0_#d9b677,3px_3px_0_#c69b5e,4px_4px_0_#a97a47,5px_5px_0_#8a6038,6px_6px_0_#6c492e,7px_7px_0_#503a29,8px_8px_0_#3c3023,9px_9px_0_#2a251d,10px_10px_0_#1b1916]"
           >
             {project.name}
           </span>
           <span
-            className="project-title-grass pointer-events-none absolute inset-0 z-[2] block [clip-path:inset(0_0_65%)] text-[#a7e849] [-webkit-text-stroke:0.75px_#4f7027] [text-shadow:0_-1px_0_#d5ff78,0_1px_0_#5a822b]"
+            className="project-title-grass pointer-events-none absolute inset-0 z-2 block [clip-path:inset(0_0_65%)] text-[#a7e849] [-webkit-text-stroke:0.75px_#4f7027] [text-shadow:0_-1px_0_#d5ff78,0_1px_0_#5a822b]"
             aria-hidden="true"
           >
             {project.name}
           </span>
         </h3>
         <p
-          className="project-description mt-3 bg-clip-text font-['Bubblegum_Sans',ui-rounded,'Avenir_Next',system-ui,sans-serif] text-[18px] leading-[1.35] tracking-[0.01em] text-transparent uppercase [-webkit-text-stroke:0.6px_#38216d] [background-image:linear-gradient(125deg,#36e9ff_0%,#6957f5_18%,#d76bff_36%,#35cfff_54%,#7849ef_72%,#ed78ed_88%,#4ce6ff_100%)] [background-size:240px_100%] [background-repeat:repeat] [filter:url(#liquid-text)] [text-shadow:0_-1px_0_rgba(255,255,255,0.78),0_1px_0_#b6f7ff,0_2px_0_#39d9ff,0_3px_0_#754ce8,0_4px_0_#351765,0_5px_5px_rgba(0,0,0,0.82)] [&.is-built.project-target-in-view:not(.is-building)]:[animation:project-description-enter_650ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)]"
+          className="project-description mt-3 bg-clip-text font-['Bubblegum_Sans',ui-rounded,'Avenir_Next',system-ui,sans-serif] text-[18px] leading-[1.35] tracking-[0.01em] text-transparent uppercase [-webkit-text-stroke:0.6px_#38216d] bg-[linear-gradient(125deg,#36e9ff_0%,#6957f5_18%,#d76bff_36%,#35cfff_54%,#7849ef_72%,#ed78ed_88%,#4ce6ff_100%)] bg-size-[240px_100%] bg-repeat filter-[url(#liquid-text)] [text-shadow:0_-1px_0_rgba(255,255,255,0.78),0_1px_0_#b6f7ff,0_2px_0_#39d9ff,0_3px_0_#754ce8,0_4px_0_#351765,0_5px_5px_rgba(0,0,0,0.82)] [&.is-built.project-target-in-view:not(.is-building)]:animate-[project-description-enter_650ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)]"
           data-project-build="type"
         >
           {project.description}
         </p>
-        <div className="project-focus mt-[18px] flex flex-wrap gap-[7px]">
+        <div className="project-focus mt-4.5 flex flex-wrap gap-1.75">
           {project.focus.map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/12 px-[9px] py-[6px] text-[10px] text-white/65 [transition:border-color_300ms_ease,color_300ms_ease,transform_300ms_ease] group-hover:border-[color-mix(in_srgb,var(--project-accent)_35%,transparent)] group-hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/12 px-2.25 py-1.5 text-[10px] text-white/65 [transition:border-color_300ms_ease,color_300ms_ease,transform_300ms_ease] group-hover:border-[color-mix(in_srgb,var(--project-accent)_35%,transparent)] group-hover:text-white"
               data-project-build="type"
             >
               {technologyImages[item] && (
@@ -958,10 +969,10 @@ function ProjectCard({ project, index }) {
             </span>
           ))}
         </div>
-        <div className="project-actions mt-[21px] flex flex-wrap gap-[18px]">
+        <div className="project-actions mt-5.25 flex flex-wrap gap-4.5">
           <a
             href={`/projects/${project.slug}/`}
-            className="project-action inline-flex items-center gap-2 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
+            className="project-action inline-flex items-center gap-2 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
           >
             Read the {project.name} case study <span aria-hidden="true">→</span>
           </a>
@@ -970,7 +981,7 @@ function ProjectCard({ project, index }) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action inline-flex items-center gap-2 text-xs text-white no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
+              className="project-action inline-flex items-center gap-2 text-xs text-white no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
             >
               {project.linkLabel} <span aria-hidden="true">→</span>
             </a>
@@ -980,7 +991,7 @@ function ProjectCard({ project, index }) {
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
+              className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
             >
               <SiGithub className="size-4" />
               View QR Details System source on GitHub
@@ -1040,7 +1051,7 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className={`${sectionSurfaceClasses} scroll-mt-28 border-t border-white/10 text-white [perspective:1500px] [&>*:not(.section-build-layer)]:relative [&>*:not(.section-build-layer)]:z-[1] [&>*:not(.section-build-layer)]:[transform-style:preserve-3d] motion-reduce:[&>div:not(.section-build-layer)_h2]:animate-none`}
+      className={`${sectionSurfaceClasses} scroll-mt-28 border-t border-white/10 text-white perspective-[1500px] [&>*:not(.section-build-layer)]:relative [&>*:not(.section-build-layer)]:z-1 [&>*:not(.section-build-layer)]:transform-3d motion-reduce:[&>div:not(.section-build-layer)_h2]:animate-none`}
     >
       <SectionBuildAnimation />
       <div className={`${sectionContentClasses} mx-auto max-w-300 px-6 pt-16 pb-20 sm:pt-20 sm:pb-28 lg:px-0`}>
@@ -1069,16 +1080,16 @@ export default function Projects() {
         </div>
 
         <div
-          className="projects-showcase relative isolate grid [grid-template-columns:minmax(0,1.4fr)_minmax(220px,0.6fr)] items-center gap-[clamp(24px,5vw,72px)] mx-0 mt-[clamp(30px,4.5vw,58px)] mb-8 border-y border-white/10 py-[18px] pb-8 max-[640px]:grid-cols-1 max-[640px]:gap-[14px] max-[640px]:mt-[30px] max-[640px]:mb-6 max-[640px]:py-[10px] max-[640px]:pb-6"
+          className="projects-showcase relative isolate grid grid-cols-[minmax(0,1.4fr)_minmax(220px,0.6fr)] items-center gap-[clamp(24px,5vw,72px)] mx-0 mt-[clamp(30px,4.5vw,58px)] mb-8 border-y border-white/10 py-4.5 pb-8 max-sm:grid-cols-1 max-sm:gap-3.5 max-sm:mt-7.5 max-sm:mb-6 max-sm:py-2.5 max-sm:pb-6"
         >
           <div
-            className="projects-showcase-ambient pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-[0.24] max-[640px]:opacity-[0.18] [&>*]:size-full [&_.aero-shards]:size-full [&_.ghost-fibers-container]:size-full"
+            className="projects-showcase-ambient pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-[0.24] max-sm:opacity-[0.18] *:size-full [&_.aero-shards]:size-full [&_.ghost-fibers-container]:size-full"
             aria-hidden="true"
           >
             <ProjectsAmbient />
           </div>
           <div
-            className="projects-showcase-gallery relative z-[1] min-w-0"
+            className="projects-showcase-gallery relative z-1 min-w-0"
             data-section-build="drag"
           >
             <InfiniteSpiral
@@ -1091,18 +1102,18 @@ export default function Projects() {
               cardsPerTurn={4}
               centerScale={1.06}
               animationMode="all"
-              className="!h-[clamp(340px,35vw,430px)] max-[640px]:!h-[340px] max-[640px]:min-h-[320px]"
+              className="h-[clamp(340px,35vw,430px)]! max-sm:h-85! max-sm:min-h-80"
             />
           </div>
-          <div className="projects-showcase-note relative z-[1] max-w-[340px] max-[640px]:max-w-[440px] max-[640px]:px-2">
+          <div className="projects-showcase-note relative z-1 max-w-85 max-sm:max-w-110 max-sm:px-2">
             <h3 className="m-0 text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.045em]" data-section-build="type">A clinic site, a shop, and more.</h3>
-            <p className="mt-4 text-sm leading-[1.7] text-white/55 max-[640px]:mt-[10px]" data-section-build="type">
+            <p className="mt-4 text-sm leading-[1.7] text-white/55 max-sm:mt-2.5" data-section-build="type">
               Drag a card to open its project. Search or filter the index below
               to find a specific one.
             </p>
             <a
               href="#project-index"
-              className="mt-[22px] inline-flex items-center gap-[10px] text-[13px] text-white/78 no-underline [transition:color_180ms_ease,gap_180ms_ease] hover:gap-[14px] hover:text-[#dda9c2] max-[640px]:mt-[14px]"
+              className="mt-5.5 inline-flex items-center gap-2.5 text-[13px] text-white/78 no-underline [transition:color_180ms_ease,gap_180ms_ease] hover:gap-3.5 hover:text-[#dda9c2] max-sm:mt-3.5"
               data-section-build="type"
             >
               Browse the project index <span aria-hidden="true">↓</span>
@@ -1112,10 +1123,10 @@ export default function Projects() {
 
         <div
           id="project-index"
-          className="project-toolbar scroll-mt-[100px] flex flex-wrap items-center justify-between gap-[18px]"
+          className="project-toolbar scroll-mt-25 flex flex-wrap items-center justify-between gap-4.5"
         >
           <div
-            className="project-filters flex flex-wrap gap-[7px]"
+            className="project-filters flex flex-wrap gap-1.75"
             role="group"
             aria-label="Filter projects"
           >
@@ -1135,7 +1146,7 @@ export default function Projects() {
               </button>
             ))}
           </div>
-          <label className="project-search flex min-h-[38px] w-full max-w-[220px] items-center rounded-full border border-white/13 bg-white/[0.02] px-3 [transition:border-color_220ms_ease] focus-within:border-white/38 max-[640px]:max-w-full" data-section-build="type">
+          <label className="project-search flex min-h-9.5 w-full max-w-55 items-center rounded-full border border-white/13 bg-white/2 px-3 [transition:border-color_220ms_ease] focus-within:border-white/38 max-sm:max-w-full" data-section-build="type">
             <span className="sr-only">Search projects</span>
             <input
               type="search"
@@ -1163,7 +1174,7 @@ export default function Projects() {
             : "No projects match that search."}
         </p>
 
-        <div className="project-grid grid gap-[22px] [perspective:1800px] min-[641px]:grid-cols-2 min-[1280px]:gap-[26px]">
+        <div className="project-grid grid gap-5.5 perspective-[1800px] min-[641px]:grid-cols-2 xl:gap-6.5">
           {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.name}
@@ -1173,21 +1184,21 @@ export default function Projects() {
           ))}
         </div>
         {pageCount > 1 && (
-          <nav className="project-pagination mt-[30px] flex items-center justify-center gap-[18px] font-mono text-[11px] text-white/55" aria-label="Project pages">
+          <nav className="project-pagination mt-7.5 flex items-center justify-center gap-4.5 font-mono text-[11px] text-white/55" aria-label="Project pages">
             <button
               type="button"
-              className="min-h-9 rounded-full border border-white/15 bg-transparent px-[13px] text-white [font:inherit] [transition:border-color_200ms_ease,background-color_200ms_ease] hover:not-disabled:border-white/38 hover:not-disabled:bg-white/5 disabled:cursor-not-allowed disabled:opacity-[0.38] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2]"
+              className="min-h-9 rounded-full border border-white/15 bg-transparent px-3.25 text-white [font:inherit] [transition:border-color_200ms_ease,background-color_200ms_ease] hover:not-disabled:border-white/38 hover:not-disabled:bg-white/5 disabled:cursor-not-allowed disabled:opacity-[0.38] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2]"
               onClick={() => setPage(currentPage - 1)}
               disabled={currentPage === 1}
             >
               Previous
             </button>
-            <span className="flex items-center justify-center gap-[18px] font-mono text-[11px] text-white/55">
+            <span className="flex items-center justify-center gap-4.5 font-mono text-[11px] text-white/55">
               Page {currentPage} of {pageCount}
             </span>
             <button
               type="button"
-              className="min-h-9 rounded-full border border-white/15 bg-transparent px-[13px] text-white [font:inherit] [transition:border-color_200ms_ease,background-color_200ms_ease] hover:not-disabled:border-white/38 hover:not-disabled:bg-white/5 disabled:cursor-not-allowed disabled:opacity-[0.38] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2]"
+              className="min-h-9 rounded-full border border-white/15 bg-transparent px-3.25 text-white [font:inherit] [transition:border-color_200ms_ease,background-color_200ms_ease] hover:not-disabled:border-white/38 hover:not-disabled:bg-white/5 disabled:cursor-not-allowed disabled:opacity-[0.38] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2]"
               onClick={() => setPage(currentPage + 1)}
               disabled={currentPage === pageCount}
             >
@@ -1196,7 +1207,7 @@ export default function Projects() {
           </nav>
         )}
         <p
-          className="other-projects mt-[34px] flex flex-wrap items-center gap-[10px] font-mono text-[9px] tracking-[0.14em] text-white/46"
+          className="other-projects mt-8.5 flex flex-wrap items-center gap-2.5 font-mono text-[9px] tracking-[0.14em] text-white/46"
         >
           <span
             className="other-projects-label p-0 text-inherit [font:inherit] tracking-[inherit]"
@@ -1205,10 +1216,10 @@ export default function Projects() {
           >
             ALSO EXPLORING
           </span>
-          <span className="rounded-full border border-white/9 px-[11px] py-2 font-sans text-[11px] tracking-normal text-white/72" data-reveal data-section-build="type">
+          <span className="rounded-full border border-white/9 px-2.75 py-2 font-sans text-[11px] tracking-normal text-white/72" data-reveal data-section-build="type">
             Nepal Tourism Website
           </span>
-          <span className="rounded-full border border-white/9 px-[11px] py-2 font-sans text-[11px] tracking-normal text-white/72" data-reveal data-section-build="type">
+          <span className="rounded-full border border-white/9 px-2.75 py-2 font-sans text-[11px] tracking-normal text-white/72" data-reveal data-section-build="type">
             Alibaba.com Clone
           </span>
         </p>

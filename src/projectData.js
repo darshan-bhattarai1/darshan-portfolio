@@ -39,6 +39,11 @@ export const projects = [
     category: "E-commerce application",
     status: "IN DEVELOPMENT",
     type: "application",
+    previewImage: "/project-nk-gupta-preview.webp",
+    previewAlt:
+      "NK Gupta Stores' Action Flame cookware set shown in the enlarged product view",
+    previewWidth: 1440,
+    previewHeight: 956,
     description:
       "A kitchen-utensil storefront in development with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose. The complete UI is done.",
     problem:
