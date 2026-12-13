@@ -1,5 +1,5 @@
 import { FaFacebookF, FaInstagram, FaLinkedin } from "react-icons/fa";
-import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
+import { FiArrowRight, FiMapPin } from "react-icons/fi";
 import { SiGithub } from "react-icons/si";
 import GlitchText from "./GlitchText.jsx";
 import SectionBuildAnimation from "./SectionBuildAnimation.jsx";
@@ -107,7 +107,7 @@ export default function Contact() {
             <span className="contact-email-address min-w-0 [overflow-wrap:anywhere] text-[clamp(1.25rem,3.8vw,3.25rem)] font-medium leading-[1.12] tracking-[-0.055em] [transition:color_250ms_ease,transform_400ms_cubic-bezier(0.16,1,0.3,1)] group-hover/contact-email:[transform:translateZ(8px)] group-hover/contact-email:text-[#f0cadd] max-[767px]:text-[clamp(1.05rem,5.4vw,1.7rem)]">
               {email}
             </span>
-            <FiArrowUpRight className="shrink-0 text-[23px] text-[#dda9c2] [transition:transform_350ms_cubic-bezier(0.16,1,0.3,1)] group-hover/contact-email:[transform:translate3d(4px,-4px,10px)] md:text-[28px]" aria-hidden="true" />
+            <FiArrowRight className="shrink-0 text-[23px] text-[#dda9c2] [transition:transform_350ms_cubic-bezier(0.16,1,0.3,1)] group-hover/contact-email:[transform:translate3d(4px,0,10px)] md:text-[28px]" aria-hidden="true" />
           </span>
         </a>
 

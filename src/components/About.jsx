@@ -57,12 +57,16 @@ export default function About() {
               id="about-title"
               aria-label="About Darshan Bhattarai, freelance full-stack developer"
               className={`${sectionHeadingClasses} font-editorial text-[clamp(3.4rem,6.5vw,5.75rem)] leading-[0.91] font-normal tracking-[-0.055em]`}
-              data-reveal
             >
               <span className="sr-only">
                 About Darshan Bhattarai, freelance full-stack developer
               </span>
-              <span aria-hidden="true" className="block" data-section-build="type">
+              <span
+                aria-hidden="true"
+                className="block"
+                data-reveal
+                data-section-build="type"
+              >
                 <GlitchText text="I'm" block>
                   I&apos;m
                 </GlitchText>

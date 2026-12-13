@@ -29,6 +29,15 @@ const projectsPerPage = 8;
 const AeroShards = lazy(() => import("./AeroShards.jsx"));
 const GhostFibers = lazy(() => import("./GhostFibers.jsx"));
 
+const technologyImages = {
+  React: "/technology-react.svg",
+  "Tailwind CSS": "/technology-tailwind-css.svg",
+  "Node.js": "/technology-nodejs.svg",
+  "Express.js": "/technology-expressjs.svg",
+  MongoDB: "/technology-mongodb.svg",
+  Mongoose: "/technology-mongoose.svg",
+};
+
 const filters = [
   { value: "all", label: "All" },
   { value: "application", label: "Applications" },
@@ -67,11 +76,6 @@ function processProjectBuildQueue() {
 
   while (queuedProjectBuilds.length) {
     const request = queuedProjectBuilds.shift();
-    if (!request.isVisible()) {
-      request.cancel();
-      continue;
-    }
-
     activeProjectBuild = request;
     request.start(() => {
       if (activeProjectBuild !== request) return;
@@ -97,44 +101,68 @@ function cancelProjectBuild(request) {
 
 const featuredProjects = [
   {
+    id: "shopbill",
+    src: "/project-shopbill-preview.webp",
+    alt: "ShopBill restaurant operations dashboard showing key figures and shortcuts",
+    label: "ShopBill",
+    imageFit: "cover",
+    width: 1440,
+    height: 1100,
+  },
+  {
     id: "nawajiwan",
     src: "/nawajiwan-project-preview.webp",
-    alt: "Nawajiwan Vet & Pet Clinic website preview",
+    alt: "Nawajiwan Vet & Pet Clinic's current website",
     label: "Nawajiwan Vet & Pet Clinic",
     href: "https://nawajiwanvet.com.np/",
     target: "_blank",
     imageFit: "cover",
-    width: 2400,
-    height: 1500,
+    width: 1440,
+    height: 1100,
+  },
+  {
+    id: "nawajiwan-first",
+    src: "/nawajiwan-first-project-preview.webp",
+    alt: "First Nawajiwan Vet website with clinic navigation and appointment booking",
+    label: "Nawajiwan Vet · First Version",
+    href: "https://nawajiwan-vet.vercel.app/",
+    target: "_blank",
+    imageFit: "cover",
+    width: 1440,
+    height: 1100,
   },
   {
     id: "zylex",
-    src: "/project-zylex-logo.webp",
-    alt: "Zylex Shop logo",
+    src: "/project-zylex-preview.webp",
+    alt: "Zylex Shop storefront with featured products",
     label: "Zylex Shop",
     href: "https://zylex-shop.vercel.app/",
     target: "_blank",
-    imageFit: "contain",
-    width: 512,
-    height: 512,
+    imageFit: "cover",
+    width: 1440,
+    height: 1100,
   },
   {
     id: "web-smoke",
-    src: "/project-websmoke-mark.svg",
-    alt: "Web Smoke logo",
+    src: "/project-websmoke-preview.webp",
+    alt: "Web Smoke digital studio website",
     label: "Web Smoke",
     href: "https://websmoke.vercel.app/",
     target: "_blank",
-    imageFit: "contain",
+    imageFit: "cover",
+    width: 1440,
+    height: 1100,
   },
   {
     id: "pokhara-adventure",
-    src: "/project-pokhara-adventure.svg",
-    alt: "Pokhara Adventure logo",
+    src: "/project-pokhara-adventure-preview.webp",
+    alt: "Pokhara Adventure website featuring Pokhara tourism and mountain destinations",
     label: "Pokhara Adventure",
     href: "https://pokhara-adventure.vercel.app/",
     target: "_blank",
-    imageFit: "contain",
+    imageFit: "cover",
+    width: 1440,
+    height: 1100,
   },
 ];
 
@@ -269,9 +297,6 @@ function runProjectCardBuild(
   card,
   crew,
   onFinish,
-  isInViewport,
-  onPause,
-  onResume,
 ) {
   const overlay = card.querySelector(".project-draw-outline");
   const outline = overlay?.querySelector(".project-card-outline");
@@ -295,7 +320,6 @@ function runProjectCardBuild(
     onFinish();
   };
   const completedController = {
-    resume() {},
     cancel() {},
   };
 
@@ -335,48 +359,14 @@ function runProjectCardBuild(
   const animations = new Set();
   const motionRestorers = new Map();
   let cancelled = false;
-  let paused = false;
-  const pause = () => {
-    if (cancelled || paused) return;
-    paused = true;
-    animations.forEach((animation) => {
-      if (
-        animation.playState === "running" ||
-        animation.playState === "pending"
-      ) {
-        animation.pause();
-      }
-    });
-    onPause();
-  };
-  const resume = () => {
-    if (cancelled || !paused || !isInViewport()) return;
-    paused = false;
-    animations.forEach((animation) => {
-      if (animation.playState === "paused") animation.play();
-    });
-  };
-  const syncViewport = () => {
-    if (!isInViewport()) {
-      pause();
-    } else if (paused) {
-      onResume();
-    }
-  };
-  window.addEventListener("scroll", syncViewport, { passive: true });
-  window.addEventListener("resize", syncViewport);
-
-  const animate = (element, keyframes, duration, easing) => {
-    const animationPromise = playProjectAnimation(
+  const animate = (element, keyframes, duration, easing) =>
+    playProjectAnimation(
       element,
       keyframes,
       duration,
       easing,
       animations,
     );
-    syncViewport();
-    return animationPromise;
-  };
 
   const runPointer = async (pointerIndex) => {
     const pointer = pointers[pointerIndex];
@@ -648,16 +638,12 @@ function runProjectCardBuild(
   Promise.all(pointers.map((_, index) => runPointer(index)))
     .then(() => {
       if (!cancelled) {
-        window.removeEventListener("scroll", syncViewport);
-        window.removeEventListener("resize", syncViewport);
         card.classList.remove("is-crew-building");
         onFinish();
       }
     })
     .catch((error) => {
       if (!cancelled) {
-        window.removeEventListener("scroll", syncViewport);
-        window.removeEventListener("resize", syncViewport);
         animations.forEach((animation) => animation.cancel());
         reset();
         finishWithoutBuild(error);
@@ -665,11 +651,8 @@ function runProjectCardBuild(
     });
 
   return {
-    resume,
     cancel: () => {
       cancelled = true;
-      window.removeEventListener("scroll", syncViewport);
-      window.removeEventListener("resize", syncViewport);
       animations.forEach((animation) => animation.cancel());
       reset(true);
     },
@@ -751,35 +734,14 @@ function ProjectCard({ project, index }) {
         visibleHeight >= Math.min(bounds.height * 0.4, window.innerHeight * 0.6)
       );
     };
-    const releaseQueueWhilePaused = () => {
-      if (!isBuilding) return;
-      isBuilding = false;
-      request = undefined;
-      const release = releaseBuild;
-      releaseBuild = undefined;
-      release?.();
-    };
     const enqueueBuild = () => {
       if (isBuilding || isBuilt || request || !isInViewport()) return;
 
       card.classList.add("is-visible", "is-crew-building");
       const buildRequest = {
-        isVisible: isInViewport,
         start: (release) => {
-          if (!isInViewport()) {
-            request = undefined;
-            if (!buildController) card.classList.remove("is-crew-building");
-            release();
-            return;
-          }
-
           isBuilding = true;
           releaseBuild = release;
-          if (buildController) {
-            buildController.resume();
-            return;
-          }
-
           buildController = runProjectCardBuild(
             card,
             crew,
@@ -793,9 +755,6 @@ function ProjectCard({ project, index }) {
               releaseBuild = undefined;
               finishBuild?.();
             },
-            isInViewport,
-            releaseQueueWhilePaused,
-            enqueueBuild,
           );
         },
         cancel: () => {
@@ -820,11 +779,7 @@ function ProjectCard({ project, index }) {
     };
     window.addEventListener("resize", restartBuildOnResize);
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        if (request && !isBuilding) cancelProjectBuild(request);
-        return;
-      }
-      enqueueBuild();
+      if (entry.isIntersecting) enqueueBuild();
     }, { threshold: 0.4, rootMargin: "-8% 0px -8% 0px" });
 
     observer.observe(card);
@@ -896,16 +851,24 @@ function ProjectCard({ project, index }) {
               style={{ "--cursor-color": cursor.color }}
             >
               <svg
-                className="project-cursor-arrow"
-                viewBox="0 0 16 21"
+                className="project-cursor-crosshair"
+                viewBox="0 0 20 20"
                 aria-hidden="true"
               >
                 <path
-                  d="M1 1v18l5-5 4 6 2-1.3-3.7-6.2 6.7-.5z"
+                  d="M10 1.5v5M10 13.5v5M1.5 10h5M13.5 10h5"
+                  fill="none"
+                  stroke={cursor.color}
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="10"
+                  cy="10"
+                  r="3"
                   fill={cursor.color}
                   stroke="white"
-                  strokeWidth="1.4"
-                  strokeLinejoin="round"
+                  strokeWidth="1.2"
                 />
               </svg>
               <svg
@@ -933,7 +896,7 @@ function ProjectCard({ project, index }) {
           ))}
         </>
       )}
-      <div       className="project-card-content relative z-[1] p-[26px] [transform:translateZ(14px)] [transform-style:preserve-3d] [transition:transform_420ms_cubic-bezier(0.16,1,0.3,1)] max-[700px]:p-5 group-hover:[transform:translateZ(30px)] [.project-card.is-crew-building:hover_&]:[transform:translateZ(14px)]">
+      <div       className="project-card-content relative z-[1] p-[26px] [transform:translateZ(14px)] [transform-style:preserve-3d] [transition:transform_420ms_cubic-bezier(0.16,1,0.3,1)] max-[700px]:p-5 [.project-card.is-crew-building:hover_&]:[transform:translateZ(14px)]">
         <div className="project-card-heading flex items-center justify-between gap-3">
           <p
             className="font-mono text-[10px] uppercase tracking-[0.1em] text-white/55"
@@ -978,17 +941,27 @@ function ProjectCard({ project, index }) {
           {project.focus.map((item) => (
             <span
               key={item}
-              className="rounded-[6px] border border-white/12 px-[9px] py-[6px] text-[10px] text-white/65 [transition:border-color_300ms_ease,color_300ms_ease,transform_300ms_ease] group-hover:border-[color-mix(in_srgb,var(--project-accent)_35%,transparent)] group-hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/12 px-[9px] py-[6px] text-[10px] text-white/65 [transition:border-color_300ms_ease,color_300ms_ease,transform_300ms_ease] group-hover:border-[color-mix(in_srgb,var(--project-accent)_35%,transparent)] group-hover:text-white"
               data-project-build="type"
             >
+              {technologyImages[item] && (
+                <img
+                  src={technologyImages[item]}
+                  alt=""
+                  width="16"
+                  height="16"
+                  className="size-4 shrink-0"
+                  loading="lazy"
+                />
+              )}
               {item}
             </span>
           ))}
         </div>
         <div className="project-actions mt-[21px] flex flex-wrap gap-[18px]">
           <a
-            href={`/projects/${project.slug}`}
-            className="project-action inline-flex items-center gap-2 text-xs text-white/75 no-underline [transition:color_250ms_ease,transform_250ms_ease] hover:text-[var(--project-accent)] hover:[transform:perspective(900px)_translate3d(0,-3px,8px)]"
+            href={`/projects/${project.slug}/`}
+            className="project-action inline-flex items-center gap-2 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
           >
             Read the {project.name} case study <span aria-hidden="true">→</span>
           </a>
@@ -997,9 +970,9 @@ function ProjectCard({ project, index }) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action inline-flex items-center gap-2 text-xs text-white no-underline [transition:color_250ms_ease,transform_250ms_ease] hover:text-[var(--project-accent)] hover:[transform:perspective(900px)_translate3d(0,-3px,8px)]"
+              className="project-action inline-flex items-center gap-2 text-xs text-white no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
             >
-              {project.linkLabel} <span aria-hidden="true">↗</span>
+              {project.linkLabel} <span aria-hidden="true">→</span>
             </a>
           )}
           {project.sourceUrl && (
@@ -1007,7 +980,7 @@ function ProjectCard({ project, index }) {
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease,transform_250ms_ease] hover:text-[var(--project-accent)] hover:[transform:perspective(900px)_translate3d(0,-3px,8px)]"
+              className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease] hover:text-[var(--project-accent)]"
             >
               <SiGithub className="size-4" />
               View QR Details System source on GitHub
@@ -1091,7 +1064,7 @@ export default function Projects() {
             data-section-build="type"
             style={{ "--reveal-delay": "160ms" }}
           >
-            More on GitHub ↗
+            More on GitHub →
           </a>
         </div>
 

@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 const MAX_LAYERS = 8;
 const MAX_COLORS = 4;
 const INTRO_SECONDS = 2.2;
+const TARGET_FRAME_MS = 1000 / 30;
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
@@ -405,6 +406,7 @@ const Galaxy = ({
     };
     let raf = 0;
     let last = 0;
+    let lastRender = 0;
     let visible = true;
 
     const render = () => {
@@ -459,6 +461,11 @@ const Galaxy = ({
     const frame = now => {
       raf = 0;
       if (!visible || document.hidden) return;
+      if (lastRender && now - lastRender < TARGET_FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastRender = now;
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60;
       last = now;

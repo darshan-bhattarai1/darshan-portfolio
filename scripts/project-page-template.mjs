@@ -1,0 +1,185 @@
+export const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+
+const stackIcons = {
+  React: "/technology-react.svg",
+  "Tailwind CSS": "/technology-tailwind-css.svg",
+  "Node.js": "/technology-nodejs.svg",
+  "Express.js": "/technology-expressjs.svg",
+  MongoDB: "/technology-mongodb.svg",
+  Mongoose: "/technology-mongoose.svg",
+};
+
+const createStackIcon = (technology) => {
+  const iconSrc = stackIcons[technology];
+  if (!iconSrc) {
+    return `<span aria-hidden="true">${escapeHtml(technology.slice(0, 1))}</span>`;
+  }
+
+  return `<span class="case-study-tech-icon" aria-hidden="true"><img src="${iconSrc}" alt="" width="24" height="24" /></span>`;
+};
+
+export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
+  const title = `${project.name} | Darshan Bhattarai`;
+  const description = `${project.name}: ${project.description}`;
+  const canonicalUrl = `${siteUrl}/projects/${project.slug}`;
+  const requiredDetails = ["problem", "solution", "role"];
+  const missingDetails = requiredDetails.filter(
+    (detail) => !project[detail]?.trim(),
+  );
+  if (
+    !project.name ||
+    !project.description ||
+    !project.slug ||
+    missingDetails.length
+  ) {
+    throw new Error(
+      `Project "${project.name ?? "unknown"}" is missing required case-study content: ${missingDetails.join(", ") || "name, description, or slug"}.`,
+    );
+  }
+
+  const initials = project.name
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2);
+  const brandMark = project.logo
+    ? `<img class="case-study-logo" src="${escapeHtml(project.logo)}" alt="${escapeHtml(project.logoAlt ?? `${project.name} logo`)}" width="72" height="72" />`
+    : `<span class="case-study-logo case-study-logo--monogram" aria-hidden="true">${escapeHtml(initials)}</span>`;
+  const visualMark = project.logo
+    ? `<img src="${escapeHtml(project.logo)}" alt="" width="34" height="34" />`
+    : `<span>${escapeHtml(initials)}</span>`;
+  const visualModules = (project.visualModules ?? project.focus.slice(0, 3))
+    .map(
+      (module) =>
+        `<span class="case-study-module"><i aria-hidden="true">${escapeHtml(module.slice(0, 1))}</i>${escapeHtml(module)}</span>`,
+    )
+    .join("\n            ");
+  const projectVisual = project.previewImage
+    ? `<figure class="case-study-preview">
+          <div class="case-study-browser-bar"><span class="case-study-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${escapeHtml(project.previewLabel ?? project.name)}</span><span class="case-study-browser-live">LIVE</span></div>
+          <img src="${escapeHtml(project.previewImage)}" alt="${escapeHtml(project.previewAlt ?? `${project.name} website preview`)}" width="${project.previewWidth ?? 1440}" height="${project.previewHeight ?? 900}" fetchpriority="high" />
+        </figure>`
+    : `<div class="case-study-product-visual" aria-hidden="true">
+          <div class="case-study-product-shadow"></div>
+          <div class="case-study-product-window">
+            <div class="case-study-window-header">${visualMark}<span class="case-study-window-brand">${escapeHtml(project.name)}</span><span class="case-study-window-status">${escapeHtml(project.status)}</span></div>
+            <div class="case-study-window-content">
+              <p class="case-study-window-kicker">${escapeHtml(project.category)}</p>
+              <p class="case-study-window-title">${escapeHtml(project.visualTitle ?? project.name)}</p>
+              <div class="case-study-module-list">${visualModules}</div>
+              <div class="case-study-window-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <span class="case-study-float-chip case-study-float-chip--one">${escapeHtml(project.visualModules?.[0] ?? project.focus[0])}</span>
+          <span class="case-study-float-chip case-study-float-chip--two">${escapeHtml(project.visualModules?.[1] ?? project.focus[1])}</span>
+        </div>`;
+  const projectAction = project.url
+    ? `<a class="case-study-button" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkLabel ?? `Visit ${project.name}`)} <span aria-hidden="true">→</span></a>`
+    : `<span class="case-study-progress"><i aria-hidden="true"></i>${escapeHtml(project.status)}</span>`;
+  const stack = (project.stack ?? project.focus)
+    .map(
+      (technology) =>
+        `<li class="case-study-tech">${createStackIcon(technology)}${escapeHtml(technology)}</li>`,
+    )
+    .join("\n            ");
+
+  return `<!doctype html>
+<html lang="en" class="overflow-x-clip bg-[#09090d]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="author" content="Darshan Bhattarai" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/darshan-favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#09090d" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Darshan Bhattarai" />
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:image" content="${siteUrl}/og-image.png" />
+    <meta property="og:image:alt" content="Darshan Bhattarai, freelance full-stack developer in Pokhara, Nepal" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(title)}" />
+    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:image" content="${siteUrl}/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    ${stylesheetLinks}
+  </head>
+  <body class="case-study-body min-h-svh bg-[#09090d] tracking-[-0.025em] text-white">
+    <header class="case-study-header">
+      <nav class="case-study-nav" aria-label="Project navigation">
+        <a href="/" class="case-study-site-name">Darshan <span>Bhattarai</span></a>
+        <a href="/#projects" class="case-study-nav-link">All projects</a>
+      </nav>
+    </header>
+    <main class="case-study-main" style="--project-accent:${escapeHtml(project.accent ?? "#dda9c2")}">
+      <article class="case-study-page">
+        <header class="case-study-hero" aria-labelledby="project-title">
+          <div class="case-study-hero-copy">
+            <div class="case-study-project-identity">
+              ${brandMark}
+              <div>
+                <p class="case-study-category">${escapeHtml(project.category)}</p>
+                <p class="case-study-status">${escapeHtml(project.status)}</p>
+              </div>
+            </div>
+            <h1 id="project-title" class="case-study-title">${escapeHtml(project.name)}</h1>
+            <p class="case-study-summary">${escapeHtml(project.description)}</p>
+            <div class="case-study-actions">
+              ${projectAction}
+              <a class="case-study-secondary-link" href="/#projects">Explore other work</a>
+            </div>
+          </div>
+        </header>
+        <div class="case-study-detail-grid">
+          <section class="case-study-panel case-study-panel--problem" aria-labelledby="problem-title">
+            <h2 id="problem-title" class="case-study-section-title">Problem</h2>
+            <p>${escapeHtml(project.problem)}</p>
+          </section>
+          <section class="case-study-panel case-study-panel--solution" aria-labelledby="solution-title">
+            <h2 id="solution-title" class="case-study-section-title">Solution</h2>
+            <p>${escapeHtml(project.solution)}</p>
+          </section>
+          <section class="case-study-panel case-study-panel--role" aria-labelledby="role-title">
+            <h2 id="role-title" class="case-study-section-title">My role</h2>
+            <p>${escapeHtml(project.role)}</p>
+          </section>
+          <section class="case-study-panel case-study-panel--stack" aria-labelledby="stack-title">
+            <h2 id="stack-title" class="case-study-section-title">${escapeHtml(project.stackHeading ?? "Technology stack")}</h2>
+            <ul class="case-study-tech-list">
+              ${stack}
+            </ul>
+          </section>
+        </div>
+        <section class="case-study-showcase" aria-label="${escapeHtml(project.name)} project preview">
+          <div class="case-study-visual">
+            ${projectVisual}
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer class="case-study-footer">
+      <span>Darshan Bhattarai <i aria-hidden="true">·</i> Freelance full-stack developer</span>
+      <a href="/#projects">Back to all projects</a>
+    </footer>
+  </body>
+</html>`;
+};

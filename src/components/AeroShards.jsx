@@ -67,6 +67,7 @@ const RING_SIZES = [
   [0.76, 0.56]
 ];
 const TAU = Math.PI * 2;
+const TARGET_FRAME_MS = 1000 / 30;
 
 const SHARD_SHADER = `
 struct Frame {
@@ -1047,6 +1048,7 @@ export default function AeroShards({
     let disposed = false;
     let gpu = null;
     let raf = 0;
+    let lastRender = 0;
     const cleanups = [];
 
     const fail = error => {
@@ -2049,6 +2051,11 @@ export default function AeroShards({
           state.last = now;
           return;
         }
+        if (lastRender && now - lastRender < TARGET_FRAME_MS) {
+          scheduleTick();
+          return;
+        }
+        lastRender = now;
         const s = settingsRef.current;
         const dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 0;
         state.last = now;

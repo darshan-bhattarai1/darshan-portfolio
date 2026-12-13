@@ -67,7 +67,6 @@ function runSectionBuild(
   layer,
   cursors,
   targets,
-  isInViewport,
   cursorOffset,
   onComplete,
   onError,
@@ -125,36 +124,7 @@ function runSectionBuild(
   });
 
   const animations = new Set();
-  const activeTasks = new Map();
   const motionRestorers = new Map();
-  const pausedTasks = new Set();
-  const syncTaskPlayback = () => {
-    activeTasks.forEach((taskAnimations, target) => {
-      if (isInViewport(target)) {
-        if (pausedTasks.delete(target)) {
-          taskAnimations.forEach((animation) => {
-            if (animation.playState === "paused") animation.play();
-          });
-        }
-      } else if (!pausedTasks.has(target)) {
-        taskAnimations.forEach((animation) => {
-          if (
-            animation.playState === "running" ||
-            animation.playState === "pending"
-          ) {
-            animation.pause();
-          }
-        });
-        pausedTasks.add(target);
-      }
-    });
-  };
-  const stopWatchingViewport = () => {
-    window.removeEventListener("scroll", syncTaskPlayback);
-    window.removeEventListener("resize", syncTaskPlayback);
-  };
-  window.addEventListener("scroll", syncTaskPlayback, { passive: true });
-  window.addEventListener("resize", syncTaskPlayback);
   let cancelled = false;
   const animate = (element, keyframes, duration, easing, taskAnimations) =>
     playAnimation(element, keyframes, duration, easing, animations, taskAnimations);
@@ -174,7 +144,7 @@ function runSectionBuild(
     pointer.classList.remove("is-on");
 
     for (const target of tasksByCursor[cursorIndex]) {
-      if (cancelled || !isInViewport(target)) {
+      if (cancelled) {
         pointer.classList.remove("is-on");
         return completedTargets;
       }
@@ -185,27 +155,14 @@ function runSectionBuild(
       motionRestorers.set(target, restoreMotion);
       target.classList.add("is-visible");
       const taskAnimations = new Set();
-      activeTasks.set(target, taskAnimations);
       const animateTask = (element, keyframes, duration, easing) => {
-        const animation = animate(
+        return animate(
           element,
           keyframes,
           duration,
           easing,
           taskAnimations,
         );
-        if (!isInViewport(target)) {
-          taskAnimations.forEach((activeAnimation) => {
-            if (
-              activeAnimation.playState === "running" ||
-              activeAnimation.playState === "pending"
-            ) {
-              activeAnimation.pause();
-            }
-          });
-          pausedTasks.add(target);
-        }
-        return animation;
       };
       const targetBounds = getBuildTargetBounds(target);
       const framePadding = target.dataset.sectionBuild === "type" ? 14 : 5;
@@ -427,8 +384,6 @@ function runSectionBuild(
       corners.style.opacity = "0";
       dimension.style.opacity = "0";
       fadeAnimations.forEach((animation) => animation.cancel());
-      activeTasks.delete(target);
-      pausedTasks.delete(target);
       completedTargets.push(target);
       target
         .querySelectorAll("[data-reveal]")
@@ -441,10 +396,7 @@ function runSectionBuild(
 
   const reset = () => {
     cancelled = true;
-    stopWatchingViewport();
     animations.forEach((animation) => animation.cancel());
-    activeTasks.clear();
-    pausedTasks.clear();
     section.classList.remove("section-build-active");
     targets.forEach((target) => {
       target.classList.remove("is-built", "is-building");
@@ -472,7 +424,6 @@ function runSectionBuild(
   Promise.all(pointers.map((_, index) => runCursor(index)))
     .then((completedByCursor) => {
       if (!cancelled) {
-        stopWatchingViewport();
         onComplete(completedByCursor.flat());
       }
     })
@@ -487,13 +438,32 @@ function runSectionBuild(
 }
 
 export default function SectionBuildAnimation({ rootSelector = "section" } = {}) {
+  const hostRef = useRef(null);
   const layerRef = useRef(null);
   const [isMounted, setIsMounted] = useState(false);
+  const [isDone, setIsDone] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setIsMounted(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
+    const host = hostRef.current;
+    const section = host?.closest(rootSelector);
+    if (!host || !section) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIsMounted(true);
+        observer.disconnect();
+      },
+      { rootMargin: "250px 0px" },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [rootSelector]);
 
   useEffect(() => {
     const layer = layerRef.current;
@@ -519,6 +489,7 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       section
         .querySelectorAll("[data-reveal]")
         .forEach((target) => target.classList.add("is-visible"));
+      setIsDone(true);
       return undefined;
     }
 
@@ -549,19 +520,6 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
     const pending = new Set(targets);
     const queued = new Set();
     const inProgress = new Set();
-    const isInViewport = (target) => {
-      const bounds = target.getBoundingClientRect();
-      const visibleWidth =
-        Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0);
-      const visibleHeight =
-        Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
-      return (
-        bounds.width > 0 &&
-        bounds.height > 0 &&
-        visibleWidth >= Math.min(bounds.width * 0.5, window.innerWidth * 0.8) &&
-        visibleHeight >= Math.min(bounds.height * 0.4, window.innerHeight * 0.6)
-      );
-    };
     const finishWithoutAnimation = (error) => {
       if (error) console.error("Section build animation failed.", error);
       failed = true;
@@ -573,19 +531,20 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
         .querySelectorAll("[data-reveal]")
         .forEach((target) => target.classList.add("is-visible"));
       targets.forEach((target) => target.classList.add("is-visible"));
+      setIsDone(true);
     };
     const processQueue = () => {
       batchFrame = 0;
       if (disposed || failed || batchActive) return;
 
       pending.forEach((target) => {
-        if (isInViewport(target) && !queued.has(target) && !inProgress.has(target)) {
+        if (!queued.has(target) && !inProgress.has(target)) {
           queued.add(target);
           queue.push(target);
         }
       });
       queue = queue.filter((target) => {
-        if (!pending.has(target) || !isInViewport(target)) {
+        if (!pending.has(target)) {
           queued.delete(target);
           return false;
         }
@@ -596,7 +555,7 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       while (queue.length && batch.length < cursorCrew.length) {
         const target = queue.shift();
         queued.delete(target);
-        if (!pending.has(target) || !isInViewport(target)) continue;
+        if (!pending.has(target)) continue;
         inProgress.add(target);
         batch.push(target);
       }
@@ -611,7 +570,6 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
         layer,
         cursorCrew,
         batch,
-        isInViewport,
         buildStep++ % cursorCrew.length,
         (completedTargets) => {
           if (disposed || failed) return;
@@ -621,11 +579,7 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
           });
           batch.forEach((target) => {
             inProgress.delete(target);
-            if (
-              pending.has(target) &&
-              isInViewport(target) &&
-              !queued.has(target)
-            ) {
+            if (pending.has(target) && !queued.has(target)) {
               queued.add(target);
               queue.push(target);
             }
@@ -637,6 +591,7 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
           if (!pending.size) {
             section.classList.remove("section-build-active");
             section.classList.add("section-build-finished");
+            setIsDone(true);
             return;
           }
 
@@ -660,7 +615,6 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       scheduleBatch();
     };
     const startBuild = () => {
-      window.addEventListener("scroll", scheduleBatch, { passive: true });
       window.addEventListener("resize", onViewportResize);
       scheduleBatch();
     };
@@ -692,7 +646,6 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
         target.classList.remove("section-target-in-view"),
       );
       observer.disconnect();
-      window.removeEventListener("scroll", scheduleBatch);
       window.removeEventListener("resize", onViewportResize);
       window.removeEventListener("portfolio:intro-finished", onIntroFinished);
       if (batchFrame) window.cancelAnimationFrame(batchFrame);
@@ -701,7 +654,9 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
     };
   }, [isMounted, rootSelector]);
 
-  if (!isMounted) return null;
+  if (!isMounted || isDone) {
+    return <span ref={hostRef} className="sr-only" aria-hidden="true" />;
+  }
 
   return (
     <div
@@ -737,16 +692,24 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
           style={{ "--cursor-color": cursor.color }}
         >
           <svg
-            className="project-cursor-arrow"
-            viewBox="0 0 16 21"
+            className="project-cursor-crosshair"
+            viewBox="0 0 20 20"
             aria-hidden="true"
           >
             <path
-              d="M1 1v18l5-5 4 6 2-1.3-3.7-6.2 6.7-.5z"
+              d="M10 1.5v5M10 13.5v5M1.5 10h5M13.5 10h5"
+              fill="none"
+              stroke={cursor.color}
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="10"
+              cy="10"
+              r="3"
               fill={cursor.color}
               stroke="white"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
+              strokeWidth="1.2"
             />
           </svg>
           <svg

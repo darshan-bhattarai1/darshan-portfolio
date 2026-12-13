@@ -21,6 +21,7 @@ const PLACEMENTS = [
 const RIBBON_GAIN = [1, 0.5, 0.55];
 const DEG = Math.PI / 180;
 const FOCAL = 1 / (2 * Math.tan(FOV / 2));
+const TARGET_FRAME_MS = 1000 / 30;
 
 const HEADER = `#version 300 es
 precision highp float;
@@ -691,6 +692,7 @@ const GhostFibers = ({
     };
     let raf = 0;
     let last = 0;
+    let lastRender = 0;
     let visible = true;
     let alive = true;
 
@@ -941,6 +943,11 @@ const GhostFibers = ({
     const frame = now => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
+      if (lastRender && now - lastRender < TARGET_FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastRender = now;
       const s = settingsRef.current;
       const elapsed = last ? (now - last) / 1000 : 1 / 60;
       const dt = Math.min(0.05, elapsed);

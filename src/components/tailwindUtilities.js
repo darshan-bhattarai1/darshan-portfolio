@@ -20,7 +20,7 @@ export const projectBuildTextRevealClasses =
   "[&.is-built.project-target-in-view:not(.is-building)]:[animation:section-text-enter_900ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)]";
 
 export const projectBuildPointerClasses =
-  "pointer-events-none absolute left-0 top-0 h-[21px] w-4 opacity-0 [transition:opacity_180ms_ease] will-change-transform [&.is-on]:opacity-100 [&_svg]:block [&_svg]:h-full [&_svg]:w-full [&_svg]:drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] [&_.project-cursor-arrow]:transition-transform [&.is-dragging_.project-cursor-arrow]:scale-[0.86] [&_.project-cursor-ibeam]:!hidden [&.is-typing_.project-cursor-arrow]:!hidden [&.is-typing_.project-cursor-ibeam]:!block";
+  "pointer-events-none absolute left-0 top-0 h-5 w-5 opacity-0 [transition:opacity_180ms_ease] will-change-transform [&.is-on]:opacity-100 [&_svg]:block [&_svg]:h-full [&_svg]:w-full [&_svg]:drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] [&_.project-cursor-crosshair]:transition-transform [&.is-dragging_.project-cursor-crosshair]:scale-[0.86] [&_.project-cursor-ibeam]:!hidden [&.is-typing_.project-cursor-crosshair]:!hidden [&.is-typing_.project-cursor-ibeam]:!block";
 
 export const projectBuildDimensionClasses =
   "pointer-events-none absolute left-0 top-0 z-[5] bg-[var(--cursor-color)] px-[5px] py-[3px] font-mono text-[8px] leading-none text-white opacity-0";

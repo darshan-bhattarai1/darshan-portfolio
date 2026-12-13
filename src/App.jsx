@@ -80,12 +80,15 @@ function App() {
   const progressRef = useRef(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const isLargeScreen = window.matchMedia("(min-width: 1024px)").matches;
     const lenis = new Lenis({
       autoRaf: false,
       anchors: true,
-      duration: 1.25,
-      lerp: 0.075,
-      smoothWheel: true,
+      lerp: prefersReducedMotion ? 1 : isLargeScreen ? 0.075 : 0.09,
+      smoothWheel: !prefersReducedMotion,
     });
     const updateScrollTrigger = () => ScrollTrigger.update();
     const updateLenis = (time) => lenis.raf(time * 1000);
