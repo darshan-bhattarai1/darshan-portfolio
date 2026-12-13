@@ -9,6 +9,7 @@ import {
 import {
   freezeBuildTargetMotion,
   getBuildTargetBounds,
+  isElementInViewport,
 } from "./buildTargetHelpers.js";
 
 const cursorCrew = [
@@ -511,20 +512,48 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
 
     let stopBuild = () => {};
     let batchFrame = 0;
+    let targetScanFrame = 0;
     let batchActive = false;
     let activeBatch = [];
     let disposed = false;
     let failed = false;
+    let buildStarted = false;
     let buildStep = 0;
     let queue = [];
     const pending = new Set(targets);
     const queued = new Set();
     const inProgress = new Set();
+    let targetVisibilityObserver;
+    const queueTarget = (target) => {
+      if (
+        !pending.has(target) ||
+        queued.has(target) ||
+        inProgress.has(target)
+      ) {
+        return;
+      }
+
+      queued.add(target);
+      queue.push(target);
+      if (buildStarted) scheduleBatch();
+    };
+    const enqueueVisibleTarget = (target) => {
+      if (isElementInViewport(target)) queueTarget(target);
+    };
+    const scanVisibleTargets = () => {
+      if (targetScanFrame) return;
+      targetScanFrame = window.requestAnimationFrame(() => {
+        targetScanFrame = 0;
+        if (disposed || failed || !isElementInViewport(section)) return;
+        targets.forEach(enqueueVisibleTarget);
+      });
+    };
     const finishWithoutAnimation = (error) => {
       if (error) console.error("Section build animation failed.", error);
       failed = true;
       stopBuild();
       stopBuild = () => {};
+      targetVisibilityObserver?.disconnect();
       section.classList.remove("section-build-active");
       section.classList.add("section-build-finished");
       section
@@ -537,12 +566,6 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       batchFrame = 0;
       if (disposed || failed || batchActive) return;
 
-      pending.forEach((target) => {
-        if (!queued.has(target) && !inProgress.has(target)) {
-          queued.add(target);
-          queue.push(target);
-        }
-      });
       queue = queue.filter((target) => {
         if (!pending.has(target)) {
           queued.delete(target);
@@ -576,13 +599,11 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
 
           completedTargets.forEach((target) => {
             pending.delete(target);
+            targetVisibilityObserver.unobserve(target);
           });
           batch.forEach((target) => {
             inProgress.delete(target);
-            if (pending.has(target) && !queued.has(target)) {
-              queued.add(target);
-              queue.push(target);
-            }
+            queueTarget(target);
           });
           stopBuild = () => {};
           batchActive = false;
@@ -601,7 +622,15 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       );
     };
     const scheduleBatch = () => {
-      if (disposed || failed || batchActive || batchFrame) return;
+      if (
+        !buildStarted ||
+        disposed ||
+        failed ||
+        batchActive ||
+        batchFrame
+      ) {
+        return;
+      }
       batchFrame = window.requestAnimationFrame(processQueue);
     };
     const onViewportResize = () => {
@@ -609,13 +638,19 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
         stopBuild();
         stopBuild = () => {};
         activeBatch.forEach((target) => inProgress.delete(target));
+        activeBatch.forEach(queueTarget);
         activeBatch = [];
         batchActive = false;
       }
+      scanVisibleTargets();
       scheduleBatch();
     };
     const startBuild = () => {
+      if (buildStarted) return;
+      buildStarted = true;
       window.addEventListener("resize", onViewportResize);
+      window.addEventListener("scroll", scanVisibleTargets, { passive: true });
+      targets.forEach(enqueueVisibleTarget);
       scheduleBatch();
     };
     const onIntroFinished = () => {
@@ -638,17 +673,31 @@ export default function SectionBuildAnimation({ rootSelector = "section" } = {})
       },
       { threshold: 0.12 },
     );
+    targetVisibilityObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+          if (isIntersecting && intersectionRatio > 0) {
+            queueTarget(target);
+          }
+        });
+      },
+      { threshold: 0 },
+    );
 
+    targets.forEach((target) => targetVisibilityObserver.observe(target));
     observer.observe(section);
     return () => {
       textVisibilityObserver.disconnect();
+      targetVisibilityObserver.disconnect();
       textTargets.forEach((target) =>
         target.classList.remove("section-target-in-view"),
       );
       observer.disconnect();
       window.removeEventListener("resize", onViewportResize);
+      window.removeEventListener("scroll", scanVisibleTargets);
       window.removeEventListener("portfolio:intro-finished", onIntroFinished);
       if (batchFrame) window.cancelAnimationFrame(batchFrame);
+      if (targetScanFrame) window.cancelAnimationFrame(targetScanFrame);
       disposed = true;
       stopBuild();
     };

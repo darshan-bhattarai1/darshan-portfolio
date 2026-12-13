@@ -288,34 +288,28 @@
 @keyframes about-fact-arrive {
   0% {
     opacity: 0;
-    transform: perspective(900px) translate3d(0, 34px, -72px) scale(0.96);
   }
 
   62% {
     opacity: 1;
-    transform: perspective(900px) translate3d(0, -4px, 16px);
   }
 
   100% {
     opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes about-experience-arrive {
   0% {
     opacity: 0;
-    transform: perspective(1000px) translate3d(0, 44px, -90px) scale(0.97);
   }
 
   64% {
     opacity: 1;
-    transform: perspective(1000px) translate3d(0, -5px, 18px);
   }
 
   100% {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -339,29 +333,24 @@
 @keyframes project-card-arrive {
   0% {
     opacity: 0;
-    transform: perspective(1050px) translate3d(0, 26px, -36px) scale(0.98);
   }
 
   72% {
     opacity: 1;
-    transform: perspective(1050px) translate3d(0, -2px, 4px) scale(1.005);
   }
 
   100% {
     opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes skill-card-arrive {
   0% {
     opacity: 0;
-    transform: perspective(900px) translate3d(0, 40px, -78px) scale(0.95);
   }
 
   62% {
     opacity: 1;
-    transform: perspective(900px) translate3d(0, -4px, 16px);
   }
 
   100% {

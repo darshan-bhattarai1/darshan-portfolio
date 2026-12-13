@@ -65,6 +65,7 @@ function applyRevealUtilities(node) {
 
   targets.forEach((element) => {
     if (element.classList.contains("tailwind-reveal-ready")) return;
+    if (element.closest(".section-build-area")) return;
     element.classList.add(
       "tailwind-reveal-ready",
       ...revealBaseUtilities,
@@ -209,7 +210,7 @@ function App() {
     <div className="relative min-h-svh bg-[#09090d] text-white antialiased">
       <div
         ref={progressRef}
-        className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] [transform:scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-[55px] after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
+        className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] transform-[scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-13.75 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
         aria-hidden="true"
       />
       <IntroOverlay />

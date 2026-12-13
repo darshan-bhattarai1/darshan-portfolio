@@ -183,6 +183,7 @@ function CodeLine({ line, index, typedCharacters }) {
 
 export default function IntroOverlay() {
   const [visible, setVisible] = useState(false);
+  const [initialized, setInitialized] = useState(false);
   const [introJoke, setIntroJoke] = useState("");
   const [typedCharacters, setTypedCharacters] = useState(0);
   const [codeFinished, setCodeFinished] = useState(false);
@@ -196,6 +197,7 @@ export default function IntroOverlay() {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setVisible(shouldShowIntro());
+      setInitialized(true);
     }, 0);
 
     return () => window.clearTimeout(timer);
@@ -229,10 +231,10 @@ export default function IntroOverlay() {
   }, [visible]);
 
   useEffect(() => {
-    if (!visible) {
+    if (initialized && !visible) {
       window.dispatchEvent(new Event("portfolio:intro-finished"));
     }
-  }, [visible]);
+  }, [initialized, visible]);
 
   useEffect(() => {
     if (!visible) return undefined;
@@ -301,7 +303,7 @@ export default function IntroOverlay() {
   return (
     <div
       ref={overlayRef}
-      className={`pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-transparent${running ? " is-running" : ""}${revealing ? " is-revealing" : ""}`}
+      className={`site-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-transparent${running ? " is-running" : ""}${revealing ? " is-revealing" : ""}`}
       style={{
         "--drop-x": `${dropPosition.x}px`,
         "--drop-y": `${dropPosition.y}px`,

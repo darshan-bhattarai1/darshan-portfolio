@@ -16,6 +16,21 @@ export function getBuildTargetBounds(target) {
     : target.getBoundingClientRect();
 }
 
+export function isElementInViewport(target) {
+  const bounds = target.getBoundingClientRect();
+  const visibleWidth =
+    Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0);
+  const visibleHeight =
+    Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
+
+  return (
+    bounds.width > 0 &&
+    bounds.height > 0 &&
+    visibleWidth > 0 &&
+    visibleHeight > 0
+  );
+}
+
 export function freezeBuildTargetMotion(target) {
   const isTextTarget =
     target.dataset.sectionBuild === "type" ||

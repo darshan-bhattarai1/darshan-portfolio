@@ -13,6 +13,7 @@ import SectionBuildAnimation from "./SectionBuildAnimation.jsx";
 import {
   freezeBuildTargetMotion,
   getBuildTargetBounds,
+  isElementInViewport,
 } from "./buildTargetHelpers.js";
 import {
   projectBuildDimensionClasses,
@@ -307,6 +308,7 @@ function playProjectAnimation(element, keyframes, duration, easing, animations) 
 function runProjectCardBuild(
   card,
   crew,
+  targets,
   onFinish,
 ) {
   const overlay = card.querySelector(".project-draw-outline");
@@ -315,11 +317,11 @@ function runProjectCardBuild(
   const handles = [...(overlay?.querySelectorAll(".project-build-handles") ?? [])];
   const pointers = [...card.querySelectorAll(".project-draw-pointer")];
   const dimensions = [...card.querySelectorAll(".project-build-dimension")];
-  const targets = [...card.querySelectorAll("[data-project-build]")];
+  const allTargets = [...card.querySelectorAll("[data-project-build]")];
   const finishWithoutBuild = (error) => {
     console.error("Project card build animation failed.", error);
     card.classList.remove("is-crew-building");
-    targets.forEach((target) => {
+    allTargets.forEach((target) => {
       target.classList.remove("is-building");
       target.classList.add("is-built", "is-visible");
       target.style.removeProperty("clip-path");
@@ -649,7 +651,6 @@ function runProjectCardBuild(
   Promise.all(pointers.map((_, index) => runPointer(index)))
     .then(() => {
       if (!cancelled) {
-        card.classList.remove("is-crew-building");
         onFinish();
       }
     })
@@ -732,21 +733,14 @@ function ProjectCard({ project, index }) {
     let buildController;
     let releaseBuild;
     let request;
-    const isInViewport = () => {
-      const bounds = card.getBoundingClientRect();
-      if (!bounds.width || !bounds.height) return false;
-
-      const visibleWidth =
-        Math.min(bounds.right, window.innerWidth) - Math.max(bounds.left, 0);
-      const visibleHeight =
-        Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0);
-      return (
-        visibleWidth >= Math.min(bounds.width * 0.5, window.innerWidth * 0.8) &&
-        visibleHeight >= Math.min(bounds.height * 0.4, window.innerHeight * 0.6)
-      );
-    };
+    let targetScanFrame = 0;
+    const eligibleTargets = new Set();
     const enqueueBuild = () => {
-      if (isBuilding || isBuilt || request || !isInViewport()) return;
+      if (isBuilding || isBuilt || request) return;
+      const buildTargets = [...eligibleTargets].filter(
+        (target) => !target.classList.contains("is-built"),
+      );
+      if (!buildTargets.length) return;
 
       card.classList.add("is-visible", "is-crew-building");
       const buildRequest = {
@@ -756,15 +750,24 @@ function ProjectCard({ project, index }) {
           buildController = runProjectCardBuild(
             card,
             crew,
+            buildTargets,
             () => {
-              isBuilt = true;
               isBuilding = false;
               buildController = undefined;
               request = undefined;
-              observer.disconnect();
+              buildTargets.forEach((target) => {
+                eligibleTargets.delete(target);
+                observer.unobserve(target);
+              });
+              isBuilt = !card.querySelector("[data-project-build]:not(.is-built)");
+              if (isBuilt) {
+                card.classList.remove("is-crew-building");
+                observer.disconnect();
+              }
               const finishBuild = releaseBuild;
               releaseBuild = undefined;
               finishBuild?.();
+              if (!isBuilt) enqueueBuild();
             },
           );
         },
@@ -773,30 +776,64 @@ function ProjectCard({ project, index }) {
           isBuilding = false;
           request = undefined;
           releaseBuild = undefined;
-          if (!buildController) card.classList.remove("is-crew-building");
+          if (!card.querySelector("[data-project-build].is-built")) {
+            card.classList.remove("is-crew-building");
+          }
         },
       };
       request = buildRequest;
       enqueueProjectBuild(buildRequest);
     };
+    const scanVisibleTargets = () => {
+      if (targetScanFrame) return;
+      targetScanFrame = window.requestAnimationFrame(() => {
+        targetScanFrame = 0;
+        if (isBuilt || !isElementInViewport(card)) return;
+        card.querySelectorAll("[data-project-build]:not(.is-built)").forEach(
+          (target) => {
+            if (isElementInViewport(target)) eligibleTargets.add(target);
+          },
+        );
+        enqueueBuild();
+      });
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+          if (
+            isIntersecting &&
+            intersectionRatio > 0 &&
+            !target.classList.contains("is-built")
+          ) {
+            eligibleTargets.add(target);
+          }
+        });
+        enqueueBuild();
+      },
+      { threshold: 0 },
+    );
+    card.querySelectorAll("[data-project-build]").forEach((target) => {
+      observer.observe(target);
+    });
+    window.addEventListener("scroll", scanVisibleTargets, { passive: true });
+    scanVisibleTargets();
     const restartBuildOnResize = () => {
       if (isBuilt) return;
       if (request) cancelProjectBuild(request);
       buildController = undefined;
       isBuilding = false;
       releaseBuild = undefined;
-      card.classList.remove("is-crew-building");
-      enqueueBuild();
+      if (!card.querySelector("[data-project-build].is-built")) {
+        card.classList.remove("is-crew-building");
+      }
+      scanVisibleTargets();
     };
     window.addEventListener("resize", restartBuildOnResize);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) enqueueBuild();
-    }, { threshold: 0.4, rootMargin: "-8% 0px -8% 0px" });
-
-    observer.observe(card);
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", restartBuildOnResize);
+      window.removeEventListener("scroll", scanVisibleTargets);
+      if (targetScanFrame) window.cancelAnimationFrame(targetScanFrame);
       if (request) cancelProjectBuild(request);
       buildController?.cancel();
       card.classList.remove("is-crew-building");
