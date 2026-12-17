@@ -48,7 +48,7 @@ export default function Contact() {
             data-section-build="type"
             style={{ "--reveal-delay": "100ms" }}
           >
-            Available for freelance projects
+            Full-Stack Developer
           </p>
         </div>
 
@@ -79,8 +79,8 @@ export default function Contact() {
             style={{ "--reveal-delay": "160ms" }}
           >
             <p className="m-0 text-[15px] leading-[1.8] text-white/66 max-[767px]:text-sm">
-              Have a project, a collaboration, or a question? Send me a note and
-              tell me what you have in mind.
+              Have a project or a question? Send me a note and tell me what you
+              have in mind.
             </p>
             <div className="contact-location mt-5 flex flex-wrap items-center gap-2 text-[10px] text-white/47">
               <FiMapPin className="text-[13px] text-[#dda9c2]" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function Contact() {
           className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/42 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
         >
           <p className="m-0" data-section-build="type">
-            Independent developer <span>·</span> Pokhara, Nepal
+            Full-Stack Developer <span>·</span> Pokhara, Nepal
           </p>
           <div
             className="contact-social-links inline-flex items-center justify-center gap-[14px]"

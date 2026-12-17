@@ -80,7 +80,7 @@ export default function Hero() {
             data-section-build="type"
             style={{ "--reveal-delay": "40ms" }}
           >
-            Freelance full-stack developer <span className="text-[#dda9c2]">·</span> Pokhara, Nepal
+            Full-Stack Developer <span className="text-[#dda9c2]">·</span> Pokhara, Nepal
           </p>
           <h1
             aria-label="Darshan Bhattarai"
@@ -109,7 +109,7 @@ export default function Hero() {
             data-section-build="type"
             style={{ "--reveal-delay": "140ms" }}
           >
-            I build responsive web apps with React, Node.js, Express, and MongoDB.
+            I build full-stack web projects with React, Node.js, Express.js, and MongoDB.
           </p>
 
           <div

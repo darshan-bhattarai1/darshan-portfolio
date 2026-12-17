@@ -9,15 +9,15 @@ import {
 const details = [
   { label: "Study", value: "Software Engineering" },
   { label: "Based", value: "Pokhara, Nepal" },
-  { label: "Work", value: "Freelance client projects" },
+  { label: "Work", value: "Full-Stack Developer at codeWithKeen" },
 ];
 
 const experience = [
   {
     role: "Full-Stack Developer",
-    company: "CodeWithKeen",
-    period: "Current",
-    detail: "Currently working as a full-stack developer with the CodeWithKeen team.",
+    company: "codeWithKeen",
+    period: "Nov 2026 — Present",
+    detail: "Working as a Full-Stack Developer at codeWithKeen.",
   },
   {
     role: "Sales Specialist / CRM & Sales Executive",
@@ -55,11 +55,11 @@ export default function About() {
             </p>
             <h2
               id="about-title"
-              aria-label="About Darshan Bhattarai, freelance full-stack developer"
+              aria-label="About Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal"
               className={`${sectionHeadingClasses} font-editorial text-[clamp(3.4rem,6.5vw,5.75rem)] leading-[0.91] font-normal tracking-[-0.055em]`}
             >
               <span className="sr-only">
-                About Darshan Bhattarai, freelance full-stack developer
+                About Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal
               </span>
               <span
                 aria-hidden="true"
@@ -81,13 +81,11 @@ export default function About() {
               style={{ "--reveal-delay": "120ms" }}
             >
               <p data-reveal data-section-build="type">
-                I&apos;m a freelance full-stack developer based in Pokhara,
-                Gandaki Pradesh, Nepal, and a Software Engineering student at
-                Gandaki College of Engineering and Science, Pokhara University.
-                I build responsive client applications with React, JavaScript,
-                Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, and Vite.
-                As a React developer in Nepal, I use the MERN stack to deliver
-                practical web solutions for clients.
+                I&apos;m a Full-Stack Developer at codeWithKeen, based in
+                Pokhara, Nepal.
+                I&apos;ve published many projects. My work includes React,
+                JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB,
+                Mongoose, and Vite.
               </p>
               <p
                 className="mt-4"
@@ -174,6 +172,39 @@ export default function About() {
             ))}
           </div>
         </div>
+
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="mt-16 border-t border-white/12 pt-10 sm:mt-24 sm:pt-14"
+        >
+          <h3
+            id="faq-title"
+            className="font-editorial text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl"
+          >
+            Quick answers
+          </h3>
+          <div className="mt-7 grid gap-7 sm:grid-cols-2">
+            <article>
+              <h4 className="text-sm font-semibold text-white">
+                Who is Darshan Bhattarai?
+              </h4>
+              <p className="mt-2 text-sm leading-6 text-white/60">
+                Darshan Bhattarai is a Full-Stack Developer based in Pokhara,
+                Nepal. He has published many projects.
+              </p>
+            </article>
+            <article>
+              <h4 className="text-sm font-semibold text-white">
+                What do you build?
+              </h4>
+              <p className="mt-2 text-sm leading-6 text-white/60">
+                I build full-stack web projects with React, Node.js,
+                Express.js, MongoDB, and related technologies.
+              </p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
   );

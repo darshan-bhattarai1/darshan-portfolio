@@ -13,6 +13,8 @@ export const escapeHtml = (value) =>
 const stackIcons = {
   React: "/technology-react.svg",
   "Tailwind CSS": "/technology-tailwind-css.svg",
+  HTML: "/technology-html.svg",
+  CSS: "/technology-css.svg",
   "Node.js": "/technology-nodejs.svg",
   "Express.js": "/technology-expressjs.svg",
   MongoDB: "/technology-mongodb.svg",
@@ -29,22 +31,15 @@ const createStackIcon = (technology) => {
 };
 
 export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
-  const title = `${project.name} | Darshan Bhattarai`;
-  const description = `${project.name}: ${project.description}`;
+  const title = `${project.name} | Darshan Bhattarai, Full-Stack Developer`;
+  const description = project.description;
   const canonicalUrl = `${siteUrl}/projects/${project.slug}`;
-  const requiredDetails = ["problem", "solution", "role"];
-  const missingDetails = requiredDetails.filter(
-    (detail) => !project[detail]?.trim(),
-  );
   if (
     !project.name ||
     !project.description ||
-    !project.slug ||
-    missingDetails.length
+    !project.slug
   ) {
-    throw new Error(
-      `Project "${project.name ?? "unknown"}" is missing required case-study content: ${missingDetails.join(", ") || "name, description, or slug"}.`,
-    );
+    throw new Error(`Project "${project.name ?? "unknown"}" is missing its name, description, or slug.`);
   }
 
   const initials = project.name
@@ -83,16 +78,44 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
           <span class="case-study-float-chip case-study-float-chip--one">${escapeHtml(project.visualModules?.[0] ?? project.focus[0])}</span>
           <span class="case-study-float-chip case-study-float-chip--two">${escapeHtml(project.visualModules?.[1] ?? project.focus[1])}</span>
         </div>`;
-  const projectAction = project.url
-    ? `<a class="case-study-button" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkLabel ?? `Visit ${project.name}`)} <span aria-hidden="true">→</span></a>`
-    : `<span class="case-study-progress"><i aria-hidden="true"></i>${escapeHtml(project.status)}</span>`;
-  const stack = (project.stack ?? project.focus)
+  const projectActions = [
+    project.url &&
+      `<a class="case-study-button" href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.linkLabel ?? `Visit ${project.name}`)} <span aria-hidden="true">→</span></a>`,
+    project.sourceUrl &&
+      `<a class="case-study-button" href="${escapeHtml(project.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.sourceLabel ?? "View source on GitHub")} <span aria-hidden="true">→</span></a>`,
+  ]
+    .filter(Boolean)
+    .join("\n              ");
+  const projectAction =
+    projectActions ||
+    `<span class="case-study-progress"><i aria-hidden="true"></i>${escapeHtml(project.status)}</span>`;
+  const stack = (project.stack ?? project.focus ?? [])
     .map(
       (technology) =>
         `<li class="case-study-tech">${createStackIcon(technology)}${escapeHtml(technology)}</li>`,
     )
     .join("\n            ");
-
+  const detailPanels = [
+    ["problem", "Problem"],
+    ["solution", "Solution"],
+    ["role", "My role"],
+  ]
+    .filter(([detail]) => project[detail]?.trim())
+    .map(
+      ([detail, heading]) => `<section class="case-study-panel case-study-panel--${detail}" aria-labelledby="${detail}-title">
+            <h2 id="${detail}-title" class="case-study-section-title">${heading}</h2>
+            <p>${escapeHtml(project[detail])}</p>
+          </section>`,
+    )
+    .join("\n          ");
+  const stackPanel = stack
+    ? `<section class="case-study-panel case-study-panel--stack" aria-labelledby="stack-title">
+            <h2 id="stack-title" class="case-study-section-title">${escapeHtml(project.stackHeading ?? "Technology stack")}</h2>
+            <ul class="case-study-tech-list">
+              ${stack}
+            </ul>
+          </section>`
+    : "";
   return `<!doctype html>
 <html lang="en" class="overflow-x-clip bg-[#09090d]">
   <head>
@@ -113,17 +136,18 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:image" content="${siteUrl}/og-image.png" />
-    <meta property="og:image:alt" content="Darshan Bhattarai, freelance full-stack developer in Pokhara, Nepal" />
+    <meta property="og:image:alt" content="Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
+    <meta name="twitter:image:alt" content="Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
     ${stylesheetLinks}
   </head>
-  <body class="case-study-body min-h-svh bg-[#09090d] tracking-[-0.025em] text-white">
+  <body class="case-study-body min-h-svh bg-[#09090d] tracking-tight text-white">
     <header class="case-study-header">
       <nav class="case-study-nav" aria-label="Project navigation">
         <a href="/" class="case-study-site-name">Darshan <span>Bhattarai</span></a>
@@ -150,24 +174,8 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
           </div>
         </header>
         <div class="case-study-detail-grid">
-          <section class="case-study-panel case-study-panel--problem" aria-labelledby="problem-title">
-            <h2 id="problem-title" class="case-study-section-title">Problem</h2>
-            <p>${escapeHtml(project.problem)}</p>
-          </section>
-          <section class="case-study-panel case-study-panel--solution" aria-labelledby="solution-title">
-            <h2 id="solution-title" class="case-study-section-title">Solution</h2>
-            <p>${escapeHtml(project.solution)}</p>
-          </section>
-          <section class="case-study-panel case-study-panel--role" aria-labelledby="role-title">
-            <h2 id="role-title" class="case-study-section-title">My role</h2>
-            <p>${escapeHtml(project.role)}</p>
-          </section>
-          <section class="case-study-panel case-study-panel--stack" aria-labelledby="stack-title">
-            <h2 id="stack-title" class="case-study-section-title">${escapeHtml(project.stackHeading ?? "Technology stack")}</h2>
-            <ul class="case-study-tech-list">
-              ${stack}
-            </ul>
-          </section>
+          ${detailPanels}
+          ${stackPanel}
         </div>
         <section class="case-study-showcase" aria-label="${escapeHtml(project.name)} project preview">
           <div class="case-study-visual">
@@ -177,7 +185,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
       </article>
     </main>
     <footer class="case-study-footer">
-      <span>Darshan Bhattarai <i aria-hidden="true">·</i> Freelance full-stack developer</span>
+      <span>Darshan Bhattarai <i aria-hidden="true">·</i> Full-Stack Developer based in Pokhara, Nepal</span>
       <a href="/#projects">Back to all projects</a>
     </footer>
   </body>

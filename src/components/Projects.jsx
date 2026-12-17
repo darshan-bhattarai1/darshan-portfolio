@@ -9,7 +9,6 @@ import { SiGithub } from "react-icons/si";
 import { projects } from "../projectData.js";
 import GlitchText from "./GlitchText.jsx";
 import InfiniteSpiral from "./InfiniteSpiral";
-import SectionBuildAnimation from "./SectionBuildAnimation.jsx";
 import {
   freezeBuildTargetMotion,
   getBuildTargetBounds,
@@ -33,6 +32,8 @@ const GhostFibers = lazy(() => import("./GhostFibers.jsx"));
 const technologyImages = {
   React: "/technology-react.svg",
   "Tailwind CSS": "/technology-tailwind-css.svg",
+  HTML: "/technology-html.svg",
+  CSS: "/technology-css.svg",
   "Node.js": "/technology-nodejs.svg",
   "Express.js": "/technology-expressjs.svg",
   MongoDB: "/technology-mongodb.svg",
@@ -671,21 +672,23 @@ function runProjectCardBuild(
   };
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, animateBuild = false }) {
   const cardRef = useRef(null);
   const crew = projectCursorCrew;
   const [decorationsMounted, setDecorationsMounted] = useState(false);
 
   useEffect(() => {
+    if (!animateBuild) return undefined;
     const frame = window.requestAnimationFrame(() =>
       setDecorationsMounted(true),
     );
     return () => window.cancelAnimationFrame(frame);
-  }, []);
+  }, [animateBuild]);
 
   useEffect(() => {
     const card = cardRef.current;
     if (
+      !animateBuild ||
       !card ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
@@ -716,11 +719,12 @@ function ProjectCard({ project, index }) {
         target.classList.remove("project-target-in-view"),
       );
     };
-  }, []);
+  }, [animateBuild]);
 
   useEffect(() => {
     const card = cardRef.current;
     if (
+      !animateBuild ||
       !decorationsMounted ||
       !card ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -843,7 +847,7 @@ function ProjectCard({ project, index }) {
         target.style.removeProperty("opacity");
       });
     };
-  }, [crew, decorationsMounted]);
+  }, [animateBuild, crew, decorationsMounted]);
 
   return (
     <article
@@ -858,7 +862,7 @@ function ProjectCard({ project, index }) {
       onPointerMove={handleCardPointerMove}
       onPointerLeave={resetCardPointer}
     >
-      {decorationsMounted && (
+      {animateBuild && decorationsMounted && (
         <>
           <svg
             className="project-draw-outline pointer-events-none absolute inset-0 z-3 h-full w-full overflow-visible"
@@ -1088,9 +1092,8 @@ export default function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className={`${sectionSurfaceClasses} scroll-mt-28 border-t border-white/10 text-white perspective-[1500px] [&>*:not(.section-build-layer)]:relative [&>*:not(.section-build-layer)]:z-1 [&>*:not(.section-build-layer)]:transform-3d motion-reduce:[&>div:not(.section-build-layer)_h2]:animate-none`}
+      className={`${sectionSurfaceClasses} section-build-finished scroll-mt-28 border-t border-white/10 text-white perspective-[1500px] [&>*:not(.section-build-layer)]:relative [&>*:not(.section-build-layer)]:z-1 [&>*:not(.section-build-layer)]:transform-3d motion-reduce:[&>div:not(.section-build-layer)_h2]:animate-none`}
     >
-      <SectionBuildAnimation />
       <div className={`${sectionContentClasses} mx-auto max-w-300 px-6 pt-16 pb-20 sm:pt-20 sm:pb-28 lg:px-0`}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>

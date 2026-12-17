@@ -112,19 +112,19 @@ export const projects = [
     status: "LIVE",
     type: "website",
     description:
-      "The first website I created for Nawajiwan Vet & Pet Clinic, with clinic information, services and teams, and direct appointment and contact paths.",
+      "The first website I created for Nawajiwan Vet & Pet Clinic, using React and plain CSS to present clinic information, services and teams, and direct appointment and contact paths.",
     problem:
       "The clinic needed a first online home where pet owners could learn about its veterinary services and reach the team to arrange a visit.",
     solution:
       "This first version introduced the clinic online with service and team information, plus clear routes to contact the clinic or book a visit. It is an earlier version, separate from the current Nawajiwan Vet & Pet Clinic website.",
     role:
-      "I built and published this first website independently, shaping the clinic information, services, team details, and contact paths into its first online experience before developing the current site.",
+      "I built and published this first website independently using React and plain CSS, shaping the clinic information, services, team details, and contact paths into its first online experience before developing the current site.",
     previewImage: "/nawajiwan-first-project-preview.webp",
     previewAlt:
       "First Nawajiwan Vet website with clinic navigation and appointment booking",
     previewWidth: 1440,
     previewHeight: 1100,
-    focus: projectTechStack,
+    focus: ["React", "CSS"],
     url: "https://nawajiwan-vet.vercel.app/",
     linkLabel: "Visit first Nawajiwan Vet website",
     accent: "#36b875",
@@ -156,7 +156,7 @@ export const projects = [
     status: "LIVE",
     type: "website",
     description:
-      "A business website built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose, organized around clear service information and practical user interfaces.",
+      "A business website built with React and Tailwind CSS, organized around clear service information and practical user interfaces.",
     problem:
       "A business website should make its services easy to understand and help prospective customers find the next step without digging through unclear pages.",
     solution:
@@ -164,8 +164,8 @@ export const projects = [
     logo: "/project-websmoke-mark.svg",
     logoAlt: "Web Smoke logo",
     role:
-      "I designed, built, and published Web Smoke independently. I handled the full-stack implementation and prepared the live website myself.",
-    focus: projectTechStack,
+      "I designed, built, and published Web Smoke independently. I handled its React and Tailwind CSS implementation and prepared the live website myself.",
+    focus: ["React", "Tailwind CSS"],
     url: "https://websmoke.vercel.app/",
     linkLabel: "Visit Web Smoke website",
     previewImage: "/project-websmoke-preview.webp",
@@ -182,7 +182,7 @@ export const projects = [
     status: "PAUSED",
     type: "website",
     description:
-      "A tourism and adventure website built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose. The project is currently paused.",
+      "A tourism and adventure website built with plain HTML and CSS. The project is currently paused.",
     problem:
       "Travelers planning an adventure need a clear introduction to the destination and an easy way to explore available experiences.",
     solution:
@@ -190,8 +190,8 @@ export const projects = [
     logo: "/project-pokhara-adventure.svg",
     logoAlt: "Pokhara Adventure logo",
     role:
-      "I developed and published Pokhara Adventure independently, handling its website implementation from end to end. I have paused further work on the project for now.",
-    focus: projectTechStack,
+      "I developed and published Pokhara Adventure independently using plain HTML and CSS. I have paused further work on the project for now.",
+    focus: ["HTML", "CSS"],
     url: "https://pokhara-adventure.vercel.app/",
     linkLabel: "Visit Pokhara Adventure website",
     previewImage: "/project-pokhara-adventure-preview.webp",
