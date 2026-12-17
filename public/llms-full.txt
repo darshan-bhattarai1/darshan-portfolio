@@ -1,0 +1,71 @@
+# Darshan Bhattarai — Full Portfolio Reference
+
+## Profile
+
+Darshan Bhattarai is a full-stack and MERN developer based in Pokhara, Gandaki Pradesh, Nepal. He works at codeWithKeen and studies Software Engineering at Gandaki College of Engineering and Science, part of Pokhara University.
+
+Website: https://darshanbhattarai.com.np/
+Email: darshanbhattarai2007@icloud.com
+GitHub: https://github.com/darshan-bhattarai1
+Instagram: https://www.instagram.com/darshanbhattarai850/
+LinkedIn: https://www.linkedin.com/in/darshan-bhattarai-193016411/
+
+## Skills and technology
+
+React, JavaScript, HTML5, CSS3, Tailwind CSS, Node.js, Express.js, REST APIs, MongoDB, Mongoose, Vite, and MERN-stack development.
+
+## Projects
+
+### ShopBill
+
+https://darshanbhattarai.com.np/projects/shopbill/
+
+Restaurant operations platform in development. It is a solo build using React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose. Planned workflows include point of sale, billing, inventory, orders, customers, and staff.
+
+### NK Gupta
+
+https://darshanbhattarai.com.np/projects/nk-gupta/
+
+Kitchen-utensil storefront in development using React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose. The project data notes that the complete UI is done.
+
+### Zylex Shop
+
+https://darshanbhattarai.com.np/projects/zylex-shop/
+
+Live shopping experience built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose, with product discovery and online purchase workflows.
+Live site: https://zylex-shop.vercel.app/
+
+### Nawajiwan Vet & Pet Clinic
+
+https://darshanbhattarai.com.np/projects/nawajiwan-vet-pet-clinic/
+
+Live responsive clinic website with clinic information, services, WhatsApp contact, and Google reviews.
+Live site: https://nawajiwanvet.com.np/
+
+### Nawajiwan Vet & Pet Clinic — First Website
+
+https://darshanbhattarai.com.np/projects/nawajiwan-vet-first-version/
+
+Earlier clinic website built with React and plain CSS. It presents clinic information, services and teams, and appointment and contact paths.
+Live site: https://nawajiwan-vet.vercel.app/
+
+### QR Details System
+
+https://darshanbhattarai.com.np/projects/qr-details-system/
+
+QR-linked details project for mobile-first access to clinic information and contact options.
+Source: https://github.com/darshan-bhattarai1/qr-details-system
+
+### Web Smoke
+
+https://darshanbhattarai.com.np/projects/web-smoke/
+
+Live business website built with React and Tailwind CSS, organized around service information and practical user interfaces.
+Live site: https://websmoke.vercel.app/
+
+### Pokhara Adventure
+
+https://darshanbhattarai.com.np/projects/pokhara-adventure/
+
+Tourism and adventure website built with plain HTML and CSS. Further development is paused.
+Published site: https://pokhara-adventure.vercel.app/

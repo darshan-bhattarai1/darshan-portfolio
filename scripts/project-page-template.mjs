@@ -33,7 +33,52 @@ const createStackIcon = (technology) => {
 export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
   const title = `${project.name} | Darshan Bhattarai, Full-Stack Developer`;
   const description = project.description;
-  const canonicalUrl = `${siteUrl}/projects/${project.slug}`;
+  const canonicalUrl = `${siteUrl}/projects/${project.slug}/`;
+  const imageUrl = project.previewImage
+    ? `${siteUrl}${project.previewImage}`
+    : `${siteUrl}/og-image.png`;
+  const imageAlt = project.previewAlt ?? `${project.name} project preview`;
+  const schemaJson = JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CreativeWork",
+          "@id": `${canonicalUrl}#creativework`,
+          name: project.name,
+          description,
+          url: canonicalUrl,
+          image: imageUrl,
+          author: {
+            "@id": `${siteUrl}/#person`,
+          },
+          mainEntityOfPage: {
+            "@id": canonicalUrl,
+          },
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${canonicalUrl}#breadcrumb`,
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: `${siteUrl}/`,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: project.name,
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ],
+    },
+    null,
+    2,
+  ).replace(/</g, "\\u003c");
   if (
     !project.name ||
     !project.description ||
@@ -124,7 +169,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="author" content="Darshan Bhattarai" />
-    <meta name="robots" content="noindex, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/darshan-favicon.png" />
@@ -135,17 +180,19 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta property="og:image" content="${siteUrl}/og-image.png" />
-    <meta property="og:image:alt" content="Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal" />
+    <meta property="og:image" content="${escapeHtml(imageUrl)}" />
+    <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
-    <meta name="twitter:image" content="${siteUrl}/og-image.png" />
-    <meta name="twitter:image:alt" content="Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal" />
+    <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet" /></noscript>
     ${stylesheetLinks}
+    <script type="application/ld+json">${schemaJson}</script>
   </head>
   <body class="case-study-body min-h-svh bg-[#09090d] tracking-tight text-white">
     <header class="case-study-header">

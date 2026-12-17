@@ -1,0 +1,25 @@
+# Darshan Bhattarai
+
+Darshan Bhattarai is a full-stack and MERN developer based in Pokhara, Nepal. He works at codeWithKeen and studies Software Engineering at Gandaki College of Engineering and Science, affiliated with Pokhara University.
+
+## Skills
+
+React, JavaScript, HTML, CSS, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, Vite, REST APIs, and the MERN stack.
+
+## Portfolio
+
+- [Portfolio homepage](https://darshanbhattarai.com.np/)
+- [ShopBill](https://darshanbhattarai.com.np/projects/shopbill/) — Restaurant operations platform in development.
+- [NK Gupta](https://darshanbhattarai.com.np/projects/nk-gupta/) — Kitchen-utensil storefront in development.
+- [Zylex Shop](https://darshanbhattarai.com.np/projects/zylex-shop/) — Live shopping experience.
+- [Nawajiwan Vet & Pet Clinic](https://darshanbhattarai.com.np/projects/nawajiwan-vet-pet-clinic/) — Live clinic website.
+- [Nawajiwan Vet & Pet Clinic — First Website](https://darshanbhattarai.com.np/projects/nawajiwan-vet-first-version/) — Earlier clinic website.
+- [QR Details System](https://darshanbhattarai.com.np/projects/qr-details-system/) — QR-linked clinic details project; source on [GitHub](https://github.com/darshan-bhattarai1/qr-details-system).
+- [Web Smoke](https://darshanbhattarai.com.np/projects/web-smoke/) — Live business website.
+- [Pokhara Adventure](https://darshanbhattarai.com.np/projects/pokhara-adventure/) — Tourism website; development is paused.
+
+## Contact
+
+Email: [darshanbhattarai2007@icloud.com](mailto:darshanbhattarai2007@icloud.com)
+GitHub: [darshan-bhattarai1](https://github.com/darshan-bhattarai1)
+LinkedIn: [Darshan Bhattarai](https://www.linkedin.com/in/darshan-bhattarai-193016411/)

@@ -7,16 +7,25 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="preload" as="image" href="/hero-flowers.webp" fetchpriority="high" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Caveat:wght@500;600&family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <meta
       name="description"
-      content="Darshan Bhattarai is a Full-Stack Developer based in Pokhara, Nepal, with more than 4 published full-stack projects."
+      content="Darshan Bhattarai is a MERN developer in Nepal and a full-stack developer in Pokhara, building web projects with React, Node.js, Express.js, and MongoDB."
     />
     <meta name="author" content="Darshan Bhattarai" />
     <meta
@@ -29,11 +38,11 @@
     <meta property="og:site_name" content="Darshan Bhattarai" />
     <meta
       property="og:title"
-      content="Darshan Bhattarai | Full-Stack Developer in Pokhara, Nepal"
+      content="Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal"
     />
     <meta
       property="og:description"
-      content="Darshan Bhattarai is a Full-Stack Developer based in Pokhara, Nepal, with more than 4 published full-stack projects."
+      content="Darshan Bhattarai is a MERN developer in Nepal and a full-stack developer in Pokhara, building web projects with React, Node.js, Express.js, and MongoDB."
     />
     <meta property="og:image" content="__SITE_URL__/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -42,11 +51,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Darshan Bhattarai | Full-Stack Developer in Pokhara, Nepal"
+      content="Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal"
     />
     <meta
       name="twitter:description"
-      content="Full-Stack Developer based in Pokhara, Nepal, with more than 4 published full-stack projects."
+      content="MERN developer in Nepal and full-stack developer in Pokhara, building web projects with React, Node.js, Express.js, and MongoDB."
     />
     <meta
       name="twitter:image:alt"
@@ -63,18 +72,31 @@
             "@id": "__SITE_URL__/#website",
             "url": "__SITE_URL__/",
             "name": "Darshan Bhattarai",
-            "alternateName": "Darshan Bhattarai | Full-Stack Developer in Pokhara, Nepal",
+            "alternateName": "Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal",
             "inLanguage": "en-NP",
             "publisher": {
               "@id": "__SITE_URL__/#person"
             }
           },
           {
+            "@type": "ProfilePage",
+            "@id": "__SITE_URL__/#profile",
+            "url": "__SITE_URL__/",
+            "name": "Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal",
+            "isPartOf": {
+              "@id": "__SITE_URL__/#website"
+            },
+            "mainEntity": {
+              "@id": "__SITE_URL__/#person"
+            },
+            "inLanguage": "en-NP"
+          },
+          {
             "@type": "WebPage",
             "@id": "__SITE_URL__/#webpage",
             "url": "__SITE_URL__/",
-            "name": "Darshan Bhattarai | Full-Stack Developer in Pokhara, Nepal",
-            "description": "Darshan Bhattarai is a Full-Stack Developer based in Pokhara, Nepal, with more than 4 published full-stack projects.",
+            "name": "Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal",
+            "description": "Darshan Bhattarai is a MERN developer in Nepal and a full-stack developer in Pokhara, building web projects with React, Node.js, Express.js, and MongoDB.",
             "isPartOf": {
               "@id": "__SITE_URL__/#website"
             },
@@ -100,15 +122,55 @@
                 "name": "Who is Darshan Bhattarai?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Darshan Bhattarai is a Full-Stack Developer based in Pokhara, Nepal. He has published many projects."
+                  "text": "Darshan Bhattarai is a full-stack developer based in Pokhara, Nepal, and works at codeWithKeen. He builds web projects using React, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, and related tools. His portfolio documents live websites, applications in development, and earlier project work."
                 }
               },
               {
                 "@type": "Question",
-                "name": "What do you build?",
+                "name": "What technologies does Darshan use?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "I build full-stack web projects with React, Node.js, Express.js, MongoDB, and related technologies."
+                  "text": "Darshan’s listed tools include React, JavaScript, HTML, CSS, Tailwind CSS, Node.js, Express.js, MongoDB, Mongoose, and Vite. These technologies cover the frontend and backend work shown across his portfolio. He uses the React, Node.js, Express.js, and MongoDB combination commonly called the MERN stack."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What projects has Darshan built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "His portfolio includes ShopBill, NK Gupta, Zylex Shop, Nawajiwan Vet & Pet Clinic, its first website, QR Details System, Web Smoke, and Pokhara Adventure. The project pages describe each project's purpose, role, and stack where available. ShopBill and NK Gupta are marked in development; Pokhara Adventure is marked paused."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is Darshan based, and what does he study?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Darshan is based in Pokhara, Nepal, in Gandaki Pradesh. He works as a Full-Stack Developer at codeWithKeen and studies Software Engineering at Gandaki College of Engineering and Science, which is part of Pokhara University. This summarizes the location, current role, and education listed on his portfolio."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is ShopBill?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ShopBill is a restaurant-operations platform Darshan is developing with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose. Its planned workflows cover point of sale, billing, inventory, orders, customers, and staff. The project page describes it as a solo build and marks it in development, not as a released product."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which of Darshan's projects are live?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Projects marked LIVE in the portfolio include Zylex Shop, the current Nawajiwan Vet & Pet Clinic website, the clinic’s first website, and Web Smoke. Their case studies provide available descriptions and links. Other entries have different statuses: ShopBill and NK Gupta are in development, while Pokhara Adventure is paused."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact Darshan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "To contact Darshan, use the contact section on his portfolio. Email darshanbhattarai2007@icloud.com. The page also links to his GitHub, Instagram, Facebook, and LinkedIn profiles. Those are the contact and social channels currently shown on the homepage, so visitors can choose a direct email or a linked profile for more context."
                 }
               }
             ]
@@ -127,7 +189,7 @@
               "@type": "Organization",
               "name": "codeWithKeen"
             },
-            "description": "Full-Stack Developer based in Pokhara, Nepal, with more than 4 published full-stack projects.",
+            "description": "MERN developer in Nepal and full-stack developer in Pokhara, building web projects with React, Node.js, Express.js, and MongoDB.",
             "email": "darshanbhattarai2007@icloud.com",
             "image": "__SITE_URL__/og-image.png",
             "address": {
@@ -167,7 +229,6 @@
         ]
       }
     </script>
-    <!-- Add verified Fiverr and Upwork profile URLs to Person.sameAs when available. -->
     <script>
       history.scrollRestoration = "manual";
       const navigationEntry = performance.getEntriesByType("navigation")[0];
@@ -176,7 +237,7 @@
       }
       window.scrollTo(0, 0);
     </script>
-    <title>Darshan Bhattarai | Full-Stack Developer in Pokhara, Nepal</title>
+    <title>Darshan Bhattarai | Full-Stack MERN Developer in Pokhara, Nepal</title>
   </head>
   <body class="min-h-svh bg-[#09090d] tracking-tight">
     <svg

@@ -5,6 +5,7 @@ import {
   sectionHeadingClasses,
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
+import { faqEntries } from "../faqData.js";
 
 const details = [
   { label: "Study", value: "Software Engineering" },
@@ -81,10 +82,9 @@ export default function About() {
               style={{ "--reveal-delay": "120ms" }}
             >
               <p data-reveal data-section-build="type">
-                I&apos;m a Full-Stack Developer at codeWithKeen, based in
-                Pokhara, Nepal.
-                I&apos;ve published many projects. My work includes React,
-                JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB,
+                I&apos;m a MERN developer in Nepal and a Full-Stack Developer at
+                codeWithKeen in Pokhara. I build with React, Node.js,
+                Express.js, and MongoDB, alongside JavaScript, Tailwind CSS,
                 Mongoose, and Vite.
               </p>
               <p
@@ -152,7 +152,6 @@ export default function About() {
               <article
                 key={company}
                 className="about-experience grid gap-x-10 gap-y-3 border-b border-white/10 py-7 sm:py-8 md:grid-cols-[130px_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-10 transform-3d [transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),filter_780ms_cubic-bezier(0.16,1,0.3,1),transform_420ms_cubic-bezier(0.16,1,0.3,1),background-color_280ms_ease,box-shadow_360ms_ease] motion-safe:hover:bg-white/2.5 motion-safe:hover:shadow-[0_22px_40px_rgba(0,0,0,0.22),0_0_20px_rgba(221,169,194,0.12)] motion-safe:hover:transform-[perspective(900px)_translate3d(0,-4px,14px)] [&.is-visible]:animate-[about-experience-arrive_1250ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)] motion-reduce:animate-none"
-                data-reveal
                 data-section-build="type"
                 style={{ "--reveal-delay": `${index * 130}ms` }}
               >
@@ -176,7 +175,7 @@ export default function About() {
         <section
           id="faq"
           aria-labelledby="faq-title"
-          className="mt-16 border-t border-white/12 pt-10 sm:mt-24 sm:pt-14"
+          className="mt-10 border-t border-white/12 pt-8 sm:mt-12 sm:pt-10"
         >
           <h3
             id="faq-title"
@@ -185,24 +184,12 @@ export default function About() {
             Quick answers
           </h3>
           <div className="mt-7 grid gap-7 sm:grid-cols-2">
-            <article>
-              <h4 className="text-sm font-semibold text-white">
-                Who is Darshan Bhattarai?
-              </h4>
-              <p className="mt-2 text-sm leading-6 text-white/60">
-                Darshan Bhattarai is a Full-Stack Developer based in Pokhara,
-                Nepal. He has published many projects.
-              </p>
-            </article>
-            <article>
-              <h4 className="text-sm font-semibold text-white">
-                What do you build?
-              </h4>
-              <p className="mt-2 text-sm leading-6 text-white/60">
-                I build full-stack web projects with React, Node.js,
-                Express.js, MongoDB, and related technologies.
-              </p>
-            </article>
+            {faqEntries.map(({ question, answer }) => (
+              <article key={question}>
+                <h4 className="text-sm font-semibold text-white">{question}</h4>
+                <p className="mt-2 text-sm leading-6 text-white/60">{answer}</p>
+              </article>
+            ))}
           </div>
         </section>
       </div>
