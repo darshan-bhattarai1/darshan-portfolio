@@ -188,11 +188,7 @@ function runSectionBuild(
         throw new Error("Section build target has no measurable area.");
       }
 
-      if (isTyping) {
-        target.style.clipPath = "inset(0 100% 0 0)";
-      } else {
-        target.style.opacity = "0";
-      }
+      target.style.opacity = "0";
 
       frame.setAttribute("x", `${x}`);
       frame.setAttribute("y", `${y}`);
@@ -320,12 +316,9 @@ function runSectionBuild(
           ),
           animateTask(
             target,
-            [
-              { clipPath: "inset(0 100% 0 0)" },
-              { clipPath: "inset(0)" },
-            ],
+            [{ opacity: 0 }, { opacity: 1 }],
             duration,
-            `steps(${Math.max(12, Math.min(48, characterCount))}, end)`,
+            "ease-out",
           ),
         ]);
         pointer.classList.remove("is-typing");
@@ -361,7 +354,6 @@ function runSectionBuild(
       pointerY = finishY;
       pointer.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
       targetAnimations.forEach((animation) => animation.cancel());
-      target.style.removeProperty("clip-path");
       target.style.removeProperty("opacity");
       motionRestorers.get(target)?.();
       motionRestorers.delete(target);
@@ -401,7 +393,6 @@ function runSectionBuild(
     section.classList.remove("section-build-active");
     targets.forEach((target) => {
       target.classList.remove("is-built", "is-building");
-      target.style.removeProperty("clip-path");
       target.style.removeProperty("opacity");
       target.style.removeProperty("transform");
     });

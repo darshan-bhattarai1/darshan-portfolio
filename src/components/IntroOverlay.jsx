@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const codeLines = [
   [
@@ -203,7 +203,7 @@ export default function IntroOverlay() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!visible) return undefined;
 
     const previousOverflow = document.body.style.overflow;

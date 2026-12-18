@@ -55,6 +55,7 @@ export default function Hero() {
           sizes="(max-width: 767px) 100vw, 76vw"
           alt="Purple flowers against softly blurred city lights"
           draggable={false}
+          loading="eager"
           fetchPriority="high"
           width={1500}
           height={2000}

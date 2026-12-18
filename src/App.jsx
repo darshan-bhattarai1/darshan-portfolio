@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -71,9 +71,17 @@ function applyRevealUtilities(node) {
 function App() {
   const progressRef = useRef(null);
   const idleReady = useAfterPaintIdle();
+  const [scrollReady, setScrollReady] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
-    if (!idleReady) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
     let cancelled = false;
     let cleanup;
 
@@ -112,10 +120,15 @@ function App() {
           lenis.off("scroll", updateScrollTrigger);
           lenis.destroy();
         };
+        setScrollReady(true);
       })
       .catch((error) => {
         if (!cancelled) {
-          console.error("Smooth scrolling could not initialize.", error);
+          console.error(
+            "Smooth scrolling could not initialize; native scrolling will remain active.",
+            error,
+          );
+          setScrollReady(true);
         }
       });
 
@@ -123,7 +136,7 @@ function App() {
       cancelled = true;
       cleanup?.();
     };
-  }, [idleReady]);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -232,7 +245,7 @@ function App() {
         className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] transform-[scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-13.75 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
         aria-hidden="true"
       />
-      {idleReady && (
+      {idleReady && scrollReady && (
         <Suspense fallback={null}>
           <IntroOverlay />
         </Suspense>
