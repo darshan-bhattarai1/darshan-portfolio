@@ -166,6 +166,17 @@ if (
   throw new Error("Every homepage image must include alt text, width, and height.");
 }
 
+const manifestPath = new URL("site.webmanifest", distPath);
+const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+manifest.icons = manifest.icons.map((icon) => {
+  const iconUrl = new URL(icon.src, `${siteUrl}/`);
+  if (iconUrl.protocol !== "https:" || iconUrl.origin !== siteUrl) {
+    throw new Error("Manifest icons must use the configured HTTPS site origin.");
+  }
+  return { ...icon, src: iconUrl.href };
+});
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
 const buildDate = new Date().toISOString().slice(0, 10);
 const locations = [
   { url: `${siteUrl}/`, lastmod: buildDate },
