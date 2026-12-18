@@ -1,34 +1,28 @@
 
-import { useEffect, useRef } from "react";
-import Lenis from "lenis";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
-import IntroOverlay from "./components/IntroOverlay.jsx";
 import GalaxyBackground from "./components/GalaxyBackground.jsx";
 import TargetCursor from "./components/TargetCursor.jsx";
+import useAfterPaintIdle from "./hooks/useAfterPaintIdle.js";
 
-gsap.registerPlugin(ScrollTrigger);
+const IntroOverlay = lazy(() => import("./components/IntroOverlay.jsx"));
 
 const revealBaseUtilities = [
   "[html.motion-ready_&]:pointer-events-none",
   "[html.motion-ready_&]:opacity-0",
-  "[html.motion-ready_&]:blur-[8px]",
   "[html.motion-ready_&]:[transform:perspective(1000px)_translate3d(0,34px,-42px)_scale(0.97)]",
-  "[html.motion-ready_&]:[transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),filter_780ms_cubic-bezier(0.16,1,0.3,1),transform_900ms_cubic-bezier(0.16,1,0.3,1)]",
+  "[html.motion-ready_&]:[transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),transform_900ms_cubic-bezier(0.16,1,0.3,1)]",
   "[html.motion-ready_&]:[transition-delay:var(--reveal-delay,0ms)]",
-  "[html.motion-ready_&]:will-change-[opacity,transform,filter]",
+  "[html.motion-ready_&]:will-change-[opacity,transform]",
   "[html.motion-ready_&.is-visible]:pointer-events-auto",
   "[html.motion-ready_&.is-visible]:opacity-100",
-  "[html.motion-ready_&.is-visible]:[filter:none]",
   "[html.motion-ready_&.is-visible.is-visible]:[transform:none]",
   "[html.motion-ready_&.is-visible]:will-change-auto",
-  "max-[640px]:[html.motion-ready_&]:blur-[7px]",
   "max-[640px]:[html.motion-ready_&]:[transform:perspective(800px)_translate3d(0,28px,-20px)_scale(0.97)]",
   "max-[640px]:[html.motion-ready_&[data-reveal=left]]:[transform:perspective(800px)_translate3d(-28px,0,-20px)_scale(0.97)]",
   "max-[640px]:[html.motion-ready_&[data-reveal=right]]:[transform:perspective(800px)_translate3d(28px,0,-20px)_scale(0.97)]",
@@ -71,40 +65,65 @@ function applyRevealUtilities(node) {
       ...revealBaseUtilities,
       ...(revealDirectionUtilities[element.dataset.reveal]?.split(" ") ?? []),
     );
-    if (element.classList.contains("project-card")) {
-      element.classList.add("[html.motion-ready_&]:[filter:none]");
-    }
   });
 }
 
 function App() {
   const progressRef = useRef(null);
+  const idleReady = useAfterPaintIdle();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const isLargeScreen = window.matchMedia("(min-width: 1024px)").matches;
-    const lenis = new Lenis({
-      autoRaf: false,
-      anchors: true,
-      lerp: prefersReducedMotion ? 1 : isLargeScreen ? 0.15 : 0.17,
-      smoothWheel: false,
-    });
-    const updateScrollTrigger = () => ScrollTrigger.update();
-    const updateLenis = (time) => lenis.raf(time * 1000);
+    if (!idleReady) return undefined;
+    let cancelled = false;
+    let cleanup;
 
-    lenis.on("scroll", updateScrollTrigger);
-    gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+    Promise.all([
+      import("lenis"),
+      import("gsap"),
+      import("gsap/ScrollTrigger"),
+    ])
+      .then(([lenisModule, gsapModule, scrollTriggerModule]) => {
+        if (cancelled) return;
+
+        const Lenis = lenisModule.default;
+        const { gsap } = gsapModule;
+        const { ScrollTrigger } = scrollTriggerModule;
+        gsap.registerPlugin(ScrollTrigger);
+
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const isLargeScreen = window.matchMedia("(min-width: 1024px)").matches;
+        const lenis = new Lenis({
+          autoRaf: false,
+          anchors: true,
+          lerp: prefersReducedMotion ? 1 : isLargeScreen ? 0.15 : 0.17,
+          smoothWheel: false,
+        });
+        const updateScrollTrigger = () => ScrollTrigger.update();
+        const updateLenis = (time) => lenis.raf(time * 1000);
+
+        lenis.on("scroll", updateScrollTrigger);
+        gsap.ticker.add(updateLenis);
+        gsap.ticker.lagSmoothing(0);
+        cleanup = () => {
+          gsap.ticker.remove(updateLenis);
+          gsap.ticker.lagSmoothing(500, 33);
+          lenis.off("scroll", updateScrollTrigger);
+          lenis.destroy();
+        };
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error("Smooth scrolling could not initialize.", error);
+        }
+      });
 
     return () => {
-      gsap.ticker.remove(updateLenis);
-      gsap.ticker.lagSmoothing(500, 33);
-      lenis.off("scroll", updateScrollTrigger);
-      lenis.destroy();
+      cancelled = true;
+      cleanup?.();
     };
-  }, []);
+  }, [idleReady]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -213,7 +232,11 @@ function App() {
         className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] transform-[scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-13.75 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
         aria-hidden="true"
       />
-      <IntroOverlay />
+      {idleReady && (
+        <Suspense fallback={null}>
+          <IntroOverlay />
+        </Suspense>
+      )}
       <GalaxyBackground />
       <Navbar />
       <TargetCursor

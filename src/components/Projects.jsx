@@ -24,6 +24,7 @@ import {
   sectionHeadingClasses,
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
+import useAfterPaintIdle from "../hooks/useAfterPaintIdle.js";
 
 const projectsPerPage = 8;
 const AeroShards = lazy(() => import("./AeroShards.jsx"));
@@ -183,6 +184,7 @@ function ProjectsAmbient() {
   const ambientRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [useWebGLFallback, setUseWebGLFallback] = useState(false);
+  const idleReady = useAfterPaintIdle();
 
   useEffect(() => {
     const ambient = ambientRef.current;
@@ -201,7 +203,7 @@ function ProjectsAmbient() {
 
   return (
     <div ref={ambientRef} className="projects-ambient-content">
-      {shouldLoad && (
+      {shouldLoad && idleReady && (
         <Suspense fallback={null}>
           {useWebGLFallback ? (
             <GhostFibers
@@ -1034,7 +1036,7 @@ function ProjectCard({ project, index, animateBuild = false }) {
               rel="noopener noreferrer"
               className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
             >
-              <SiGithub className="size-4" />
+              <SiGithub className="size-4" aria-hidden="true" />
               View QR Details System source on GitHub
             </a>
           )}

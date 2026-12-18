@@ -54,8 +54,8 @@
 }
 
 @keyframes editor-run {
-  0%, 36% { opacity: 1; transform: perspective(1600px) rotateX(var(--editor-tilt-x)) rotateY(var(--editor-tilt-y)) translateY(0) scale(1); filter: blur(0); }
-  to { opacity: 0; transform: perspective(1600px) rotateX(var(--editor-tilt-x)) rotateY(var(--editor-tilt-y)) translateY(-18px) scale(0.975); filter: blur(6px); }
+  0%, 36% { opacity: 1; transform: perspective(1600px) rotateX(var(--editor-tilt-x)) rotateY(var(--editor-tilt-y)) translateY(0) scale(1); }
+  to { opacity: 0; transform: perspective(1600px) rotateX(var(--editor-tilt-x)) rotateY(var(--editor-tilt-y)) translateY(-18px) scale(0.975); }
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -84,11 +84,11 @@
 
 @keyframes section-heading-glow {
   from {
-    text-shadow: 0 0 24px rgb(164 139 255 / 8%);
+    opacity: 0.96;
   }
 
   to {
-    text-shadow: 0 0 34px rgb(221 169 194 / 16%);
+    opacity: 1;
   }
 }
 
@@ -107,33 +107,39 @@
 @keyframes marker-glow {
   0%,
   100% {
-    box-shadow: 0 0 8px rgb(221 169 194 / 38%);
+    opacity: 0.75;
+    transform: scale(0.92);
   }
 
   50% {
-    box-shadow: 0 0 16px rgb(164 139 255 / 64%);
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
 @keyframes eyebrow-glow {
   0%,
   100% {
-    box-shadow: 0 0 5px rgb(221 169 194 / 42%);
+    opacity: 0.72;
+    transform: scale(0.92);
   }
 
   50% {
-    box-shadow: 0 0 11px rgb(164 139 255 / 75%);
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
 @keyframes status-glow {
   0%,
   100% {
-    box-shadow: 0 0 7px color-mix(in srgb, var(--project-accent) 54%, transparent);
+    opacity: 0.72;
+    transform: scale(0.9);
   }
 
   50% {
-    box-shadow: 0 0 13px color-mix(in srgb, var(--project-accent) 92%, transparent);
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
@@ -150,12 +156,12 @@
 @keyframes hero-status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 5px rgb(156 230 178 / 45%);
+    opacity: 0.78;
     transform: scale(0.9);
   }
 
   50% {
-    box-shadow: 0 0 13px 3px rgb(156 230 178 / 70%);
+    opacity: 1;
     transform: scale(1.05);
   }
 }
@@ -179,12 +185,10 @@
 @keyframes highlight-breathe {
   0%,
   100% {
-    box-shadow: 0 0 24px rgb(132 105 200 / 20%);
     transform: scale(1);
   }
 
   50% {
-    box-shadow: 0 0 46px rgb(132 105 200 / 42%);
     transform: scale(1.035);
   }
 }
@@ -197,19 +201,16 @@
   }
 
   89% {
-    clip-path: inset(42% 0 46%);
     opacity: 0.95;
     transform: translate3d(-4px, -1px, 12px);
   }
 
   90% {
-    clip-path: inset(69% 0 18%);
     opacity: 0.75;
     transform: translate3d(3px, 1px, 12px);
   }
 
   91% {
-    clip-path: inset(18% 0 70%);
     opacity: 0.85;
     transform: translate3d(-2px, 0, 12px);
   }
@@ -222,19 +223,16 @@
   }
 
   15% {
-    clip-path: inset(4% 0 52%);
     opacity: 0.95;
     transform: translate3d(-4px, -1px, 12px);
   }
 
   35% {
-    clip-path: inset(48% 0 16%);
     opacity: 0.75;
     transform: translate3d(3px, 1px, 12px);
   }
 
   55% {
-    clip-path: inset(20% 0 45%);
     opacity: 0.85;
     transform: translate3d(-2px, 0, 12px);
   }
@@ -243,12 +241,12 @@
 @keyframes topic-glitch-float {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 rgb(73 235 255 / 0%));
+    opacity: 0.94;
     translate: 0 0;
   }
 
   50% {
-    filter: drop-shadow(0 0 12px rgb(73 235 255 / 20%));
+    opacity: 1;
     translate: 0 -3px;
   }
 }
@@ -378,6 +376,10 @@
   animation-delay: var(--reveal-delay, 0ms);
 }
 
+.project-status > i {
+  box-shadow: 0 0 13px color-mix(in srgb, var(--project-accent) 92%, transparent);
+}
+
 .project-card::before {
   position: absolute;
   z-index: 2;
@@ -499,13 +501,11 @@
 @keyframes case-study-arrive {
   from {
     opacity: 0;
-    filter: blur(7px);
     transform: perspective(1400px) translate3d(0, 34px, -36px) rotateX(3deg);
   }
 
   to {
     opacity: 1;
-    filter: none;
     transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0);
   }
 }

@@ -250,23 +250,33 @@ export default function IntroOverlay() {
     if (!visible) return undefined;
 
     let timer;
+    let frame = 0;
     let characterCount = 0;
-    const typeNextCharacter = () => {
-      characterCount += 1;
+    let nextCharacterAt = 0;
+    const typeNextCharacters = (now) => {
+      while (characterCount < codeLength && now >= nextCharacterAt) {
+        characterCount += 1;
+        const character = sourceCode[characterCount - 1];
+        nextCharacterAt +=
+          character === "\n" ? 28 : /[{}();]/.test(character) ? 20 : 9;
+      }
+
       setTypedCharacters(characterCount);
       if (characterCount >= codeLength) {
         setCodeFinished(true);
         return;
       }
 
-      const character = sourceCode[characterCount - 1];
-      const delay = character === "\n" ? 28 : /[{}();]/.test(character) ? 20 : 9;
-      timer = window.setTimeout(typeNextCharacter, delay);
+      frame = window.requestAnimationFrame(typeNextCharacters);
     };
-    timer = window.setTimeout(typeNextCharacter, 150);
+    timer = window.setTimeout(() => {
+      nextCharacterAt = performance.now();
+      frame = window.requestAnimationFrame(typeNextCharacters);
+    }, 150);
 
     return () => {
       window.clearTimeout(timer);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [visible]);
 
@@ -427,7 +437,7 @@ export default function IntroOverlay() {
           style={{ left: dropPosition.x, top: dropPosition.y }}
           aria-hidden="true"
         >
-          <svg className="block h-full w-full [filter:drop-shadow(0_0_12px_rgb(238_145_87/58%))]" viewBox="0 0 64 80">
+          <svg className="block h-full w-full [filter:drop-shadow(0_0_12px_rgb(238_145_87/58%))]" viewBox="0 0 64 80" aria-hidden="true">
             <defs>
               <linearGradient id="intro-drop-color" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#52e5ff" />

@@ -164,7 +164,7 @@ export default function About() {
                   data-reveal
                   data-section-build="type"
                   style={{ "--reveal-delay": `${index * 100}ms` }}
-                  className={`about-fact py-5 transform-3d [transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),filter_780ms_cubic-bezier(0.16,1,0.3,1),transform_420ms_cubic-bezier(0.16,1,0.3,1),background-color_280ms_ease,box-shadow_360ms_ease] motion-safe:hover:bg-white/2.5 motion-safe:hover:shadow-[0_22px_40px_rgba(0,0,0,0.22),0_0_20px_rgba(221,169,194,0.12)] motion-safe:hover:transform-[perspective(900px)_translate3d(0,-4px,14px)] [&.is-visible]:animate-[about-fact-arrive_1100ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)] motion-reduce:animate-none ${
+                  className={`about-fact py-5 transform-3d [transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),transform_420ms_cubic-bezier(0.16,1,0.3,1),background-color_280ms_ease,box-shadow_360ms_ease] motion-safe:hover:bg-white/2.5 motion-safe:hover:shadow-[0_22px_40px_rgba(0,0,0,0.22),0_0_20px_rgba(221,169,194,0.12)] motion-safe:hover:transform-[perspective(900px)_translate3d(0,-4px,14px)] [&.is-visible]:animate-[about-fact-arrive_1100ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)] motion-reduce:animate-none ${
                     index > 0
                       ? "border-t border-white/10 sm:border-t-0 sm:border-l sm:pl-6"
                       : ""
@@ -206,7 +206,7 @@ export default function About() {
             {experience.map(({ role, company, period, detail }, index) => (
               <article
                 key={company}
-                className="about-experience grid gap-x-10 gap-y-3 border-b border-white/10 py-7 sm:py-8 md:grid-cols-[130px_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-10 transform-3d [transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),filter_780ms_cubic-bezier(0.16,1,0.3,1),transform_420ms_cubic-bezier(0.16,1,0.3,1),background-color_280ms_ease,box-shadow_360ms_ease] motion-safe:hover:bg-white/2.5 motion-safe:hover:shadow-[0_22px_40px_rgba(0,0,0,0.22),0_0_20px_rgba(221,169,194,0.12)] motion-safe:hover:transform-[perspective(900px)_translate3d(0,-4px,14px)] [&.is-visible]:animate-[about-experience-arrive_1250ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)] motion-reduce:animate-none"
+                className="about-experience grid gap-x-10 gap-y-3 border-b border-white/10 py-7 sm:py-8 md:grid-cols-[130px_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-10 transform-3d [transition:opacity_780ms_cubic-bezier(0.16,1,0.3,1),transform_420ms_cubic-bezier(0.16,1,0.3,1),background-color_280ms_ease,box-shadow_360ms_ease] motion-safe:hover:bg-white/2.5 motion-safe:hover:shadow-[0_22px_40px_rgba(0,0,0,0.22),0_0_20px_rgba(221,169,194,0.12)] motion-safe:hover:transform-[perspective(900px)_translate3d(0,-4px,14px)] [&.is-visible]:animate-[about-experience-arrive_1250ms_cubic-bezier(0.16,1,0.3,1)_backwards] [animation-delay:var(--reveal-delay,0ms)] motion-reduce:animate-none"
                 data-section-build="type"
                 style={{ "--reveal-delay": `${index * 130}ms` }}
               >
