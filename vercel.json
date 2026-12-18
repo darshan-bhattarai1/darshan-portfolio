@@ -29,6 +29,14 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
         }
       ]
     },
@@ -42,7 +50,16 @@
       ]
     },
     {
-      "source": "/(.*\\.(?:png|jpe?g|webp|svg|ico|webmanifest))",
+      "source": "/(.*\\.(?:png|jpe?g|webp|svg|ico))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",

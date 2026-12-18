@@ -106,7 +106,7 @@ export default function Navbar() {
               className={`interactive-button ${interactiveButtonClasses} grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.035] text-white/75 transition-colors hover:border-white/25 hover:bg-white/8 hover:text-white md:size-10`}
               data-section-build="drag"
             >
-              <SiGithub className="size-4" />
+              <SiGithub className="size-4" aria-hidden="true" />
             </a>
           </div>
         </div>

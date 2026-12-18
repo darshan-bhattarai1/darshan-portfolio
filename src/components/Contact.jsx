@@ -121,7 +121,7 @@ export default function Contact() {
     >
       <SectionBuildAnimation rootSelector=".contact-footer-scope" />
       <footer
-        className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/42 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
+        className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/70 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
       >
         <p className="m-0" data-section-build="type">
           Full-Stack Developer <span>·</span> Pokhara, Nepal
