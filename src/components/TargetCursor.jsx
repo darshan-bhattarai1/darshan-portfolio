@@ -403,7 +403,7 @@ export default function TargetCursor({
   return createPortal(
     <div
       ref={rootRef}
-      className="target-cursor pointer-events-none fixed inset-0 z-[2147483647]"
+      className="target-cursor pointer-events-none fixed inset-0 z-2147483647"
       style={{ mixBlendMode: blendMode, opacity: 0 }}
       aria-hidden="true"
     >
@@ -413,11 +413,11 @@ export default function TargetCursor({
           ref={(element) => {
             cornerRefs.current[index] = element;
           }}
-          className="target-cursor__corner absolute left-0 top-0 box-border border-solid [border-color:var(--target-cursor-color,#ffffff)] [transform-origin:0_0] will-change-transform"
+          className="target-cursor__corner absolute left-0 top-0 box-border border-solid border-(--target-cursor-color,#ffffff) origin-top-left will-change-transform"
         />
       ))}
-      <span ref={dotRef} className="target-cursor__dot absolute left-0 top-0 rounded-full [background-color:var(--target-cursor-color,#ffffff)] will-change-transform" />
-      <span ref={labelRef} className="target-cursor__label absolute left-0 top-0 whitespace-nowrap text-[12px] leading-none font-medium opacity-0 [color:var(--target-cursor-color,#ffffff)] will-change-[transform,opacity]" />
+      <span ref={dotRef} className="target-cursor__dot absolute left-0 top-0 rounded-full bg-(--target-cursor-color,#ffffff) will-change-transform" />
+      <span ref={labelRef} className="target-cursor__label absolute left-0 top-0 whitespace-nowrap text-[12px] leading-none font-medium opacity-0 text-(--target-cursor-color,#ffffff) will-change-[transform,opacity]" />
     </div>,
     host,
   );

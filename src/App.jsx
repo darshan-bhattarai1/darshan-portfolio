@@ -88,8 +88,8 @@ function App() {
     const lenis = new Lenis({
       autoRaf: false,
       anchors: true,
-      lerp: prefersReducedMotion ? 1 : isLargeScreen ? 0.075 : 0.09,
-      smoothWheel: !prefersReducedMotion,
+      lerp: prefersReducedMotion ? 1 : isLargeScreen ? 0.15 : 0.17,
+      smoothWheel: false,
     });
     const updateScrollTrigger = () => ScrollTrigger.update();
     const updateLenis = (time) => lenis.raf(time * 1000);
