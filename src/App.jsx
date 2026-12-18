@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -7,7 +7,8 @@ import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
 import GalaxyBackground from "./components/GalaxyBackground.jsx";
-import TargetCursor from "./components/TargetCursor.jsx";
+
+const TargetCursor = lazy(() => import("./components/TargetCursor.jsx"));
 
 const revealBaseUtilities = [
   "[html.motion-ready_&]:pointer-events-none",
@@ -79,6 +80,16 @@ function App() {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [hasFinePointer, setHasFinePointer] = useState(false);
+
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const syncFinePointer = () => setHasFinePointer(finePointer.matches);
+
+    syncFinePointer();
+    finePointer.addEventListener("change", syncFinePointer);
+    return () => finePointer.removeEventListener("change", syncFinePointer);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -280,17 +291,23 @@ function App() {
         className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] transform-[scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-13.75 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
         aria-hidden="true"
       />
-      {introEligible && scrollReady && IntroOverlay && <IntroOverlay />}
+      {introEligible && IntroOverlay && (
+        <IntroOverlay canDismiss={scrollReady} />
+      )}
       <div className="portfolio-content">
         <GalaxyBackground />
         <Navbar />
-        <TargetCursor
-          targetSelector="a, button, [role='button']"
-          cursorColorOnTarget="#dda9c2"
-          spinDuration={2.4}
-          hideDefaultCursor
-          parallaxOn
-        />
+        {hasFinePointer && (
+          <Suspense fallback={null}>
+            <TargetCursor
+              targetSelector="a, button, [role='button']"
+              cursorColorOnTarget="#dda9c2"
+              spinDuration={2.4}
+              hideDefaultCursor
+              parallaxOn
+            />
+          </Suspense>
+        )}
 
         <main className="relative z-10 overflow-x-clip">
           <Hero />

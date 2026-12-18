@@ -181,9 +181,10 @@ function CodeLine({ line, index, typedCharacters }) {
   );
 }
 
-export default function IntroOverlay() {
+export default function IntroOverlay({ canDismiss = true }) {
   const [visible, setVisible] = useState(false);
   const [initialized, setInitialized] = useState(false);
+  const [dismissPending, setDismissPending] = useState(false);
   const [introJoke, setIntroJoke] = useState("");
   const [typedCharacters, setTypedCharacters] = useState(0);
   const [codeFinished, setCodeFinished] = useState(false);
@@ -193,6 +194,14 @@ export default function IntroOverlay() {
   const [dropPosition, setDropPosition] = useState({ x: 0, y: 0 });
   const overlayRef = useRef(null);
   const runButtonRef = useRef(null);
+  const shown = visible && !(canDismiss && dismissPending);
+  const dismissIntro = () => {
+    if (canDismiss) {
+      setVisible(false);
+    } else {
+      setDismissPending(true);
+    }
+  };
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -204,7 +213,7 @@ export default function IntroOverlay() {
   }, []);
 
   useLayoutEffect(() => {
-    if (!visible) return undefined;
+    if (!shown) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     const portfolioContent = document.querySelector(".portfolio-content");
@@ -228,10 +237,10 @@ export default function IntroOverlay() {
         }
       }
     };
-  }, [visible]);
+  }, [shown]);
 
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!shown) return undefined;
 
     const dismissOnPageAction = (event) => {
       const target =
@@ -239,31 +248,35 @@ export default function IntroOverlay() {
           ? event.target.closest("a, button, [role='button']")
           : null;
       if (!target || overlayRef.current?.contains(target)) return;
-      setVisible(false);
+      if (canDismiss) {
+        setVisible(false);
+      } else {
+        setDismissPending(true);
+      }
     };
 
     document.addEventListener("click", dismissOnPageAction, true);
     return () => document.removeEventListener("click", dismissOnPageAction, true);
-  }, [visible]);
+  }, [canDismiss, shown]);
 
   useEffect(() => {
-    if (initialized && !visible) {
+    if (initialized && !shown && canDismiss) {
       window.dispatchEvent(new Event("portfolio:intro-finished"));
     }
-  }, [initialized, visible]);
+  }, [canDismiss, initialized, shown]);
 
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!shown) return undefined;
 
     const timer = window.setTimeout(() => {
       setIntroJoke(getNextIntroJoke());
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, [visible]);
+  }, [shown]);
 
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!shown) return undefined;
 
     let timer;
     let frame = 0;
@@ -294,10 +307,10 @@ export default function IntroOverlay() {
       window.clearTimeout(timer);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [visible]);
+  }, [shown]);
 
   useEffect(() => {
-    if (!visible || !codeFinished || running) return undefined;
+    if (!shown || !codeFinished || running) return undefined;
 
     const clickTimer = window.setTimeout(() => {
       runButtonRef.current?.click();
@@ -306,7 +319,7 @@ export default function IntroOverlay() {
     return () => {
       window.clearTimeout(clickTimer);
     };
-  }, [codeFinished, running, visible]);
+  }, [codeFinished, running, shown]);
 
   useEffect(() => {
     if (dropStage === "falling") {
@@ -322,7 +335,7 @@ export default function IntroOverlay() {
     return undefined;
   }, [dropStage]);
 
-  if (!visible) return null;
+  if (!shown) return null;
 
   const loadingProgress = Math.round((typedCharacters / codeLength) * 100);
 
@@ -343,7 +356,7 @@ export default function IntroOverlay() {
             event.target === event.currentTarget &&
             event.animationName === "water-open"
           ) {
-            setVisible(false);
+            dismissIntro();
           }
         }}
       >
@@ -443,7 +456,7 @@ export default function IntroOverlay() {
       <button
         className="pointer-events-auto fixed z-20 top-[clamp(14px,3vh,28px)] right-[clamp(16px,4vw,48px)] inline-flex min-h-12 items-center gap-2.25 rounded-full border border-[rgb(255_255_255/22%)] bg-[rgb(18_19_24/82%)] px-4 py-0 text-[12px] text-[rgb(255_255_255/88%)] shadow-[0_8px_24px_rgb(0_0_0/28%)] backdrop-blur-[14px] font-sans transition-[background-color,border-color,color] duration-180 hover:border-[rgb(221_169_194/55%)] hover:bg-[rgb(38_29_38/92%)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2] max-[600px]:top-12"
         type="button"
-        onClick={() => setVisible(false)}
+        onClick={dismissIntro}
       >
         Skip intro <span aria-hidden="true">→</span>
       </button>
