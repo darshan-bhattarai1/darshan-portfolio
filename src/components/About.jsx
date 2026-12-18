@@ -6,11 +6,16 @@ import {
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
 import { faqEntries } from "../faqData.js";
+import { projects } from "../projectData.js";
+import { siteIdentity } from "../siteIdentity.js";
 
 const details = [
   { label: "Study", value: "Software Engineering" },
-  { label: "Based", value: "Pokhara, Nepal" },
-  { label: "Work", value: "Full-Stack Developer at codeWithKeen" },
+  { label: "Based", value: siteIdentity.location },
+  {
+    label: "Work",
+    value: `${siteIdentity.jobTitle} at ${siteIdentity.employer}`,
+  },
 ];
 
 const experience = [
@@ -56,11 +61,11 @@ export default function About() {
             </p>
             <h2
               id="about-title"
-              aria-label="About Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal"
+              aria-label={`About ${siteIdentity.name}, ${siteIdentity.jobTitle} based in ${siteIdentity.location}`}
               className={`${sectionHeadingClasses} font-editorial text-[clamp(3.4rem,6.5vw,5.75rem)] leading-[0.91] font-normal tracking-[-0.055em]`}
             >
               <span className="sr-only">
-                About Darshan Bhattarai, Full-Stack Developer based in Pokhara, Nepal
+                About {siteIdentity.name}, {siteIdentity.jobTitle} based in {siteIdentity.location}
               </span>
               <span
                 aria-hidden="true"
@@ -82,10 +87,7 @@ export default function About() {
               style={{ "--reveal-delay": "120ms" }}
             >
               <p data-reveal data-section-build="type">
-                I&apos;m a MERN developer in Nepal and a Full-Stack Developer at
-                codeWithKeen in Pokhara. I build with React, Node.js,
-                Express.js, and MongoDB, alongside JavaScript, Tailwind CSS,
-                Mongoose, and Vite.
+                {siteIdentity.bio}
               </p>
               <p
                 className="mt-4"
@@ -133,6 +135,55 @@ export default function About() {
             </dl>
           </div>
         </div>
+
+        <section
+          aria-labelledby="quick-facts-title"
+          className="mt-10 border-t border-white/12 pt-8 sm:mt-12 sm:pt-10"
+        >
+          <h3
+            id="quick-facts-title"
+            className="font-editorial text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl"
+          >
+            Quick facts
+          </h3>
+          <ul className="mt-5 grid gap-3 text-sm leading-6 text-white/65 sm:grid-cols-2">
+            <li>
+              Role: {siteIdentity.name} is a {siteIdentity.jobTitle} at{" "}
+              {siteIdentity.employer}.
+            </li>
+            <li>Location: {siteIdentity.name} is based in {siteIdentity.location}.</li>
+            <li>
+              Stack: React, Node.js, Express.js, MongoDB, JavaScript, Tailwind
+              CSS, Mongoose, and Vite.
+            </li>
+            <li>
+              Live projects:{" "}
+              {projects
+                .filter((project) => project.status === "LIVE" && project.url)
+                .map((project, index, liveProjects) => (
+                  <span key={project.slug}>
+                    <a
+                      className="text-white underline decoration-white/35 underline-offset-4"
+                      href={`/projects/${project.slug}/`}
+                    >
+                      {project.name}
+                    </a>
+                    {index < liveProjects.length - 1 ? ", " : "."}
+                  </span>
+                ))}
+            </li>
+            <li>
+              Contact: email{" "}
+              <a
+                className="text-white underline decoration-white/35 underline-offset-4"
+                href="mailto:darshanbhattarai2007@icloud.com"
+              >
+                darshanbhattarai2007@icloud.com
+              </a>
+              .
+            </li>
+          </ul>
+        </section>
 
         <div className="mt-16 sm:mt-24">
           <div

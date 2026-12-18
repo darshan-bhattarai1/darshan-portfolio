@@ -5,6 +5,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { projects } from './src/projectData.js'
+import { siteIdentity } from './src/siteIdentity.js'
 import { createProjectPage } from './scripts/project-page-template.mjs'
 
 const siteConfig = JSON.parse(
@@ -125,7 +126,12 @@ export default defineConfig({
     {
       name: 'portfolio-site-url',
       transformIndexHtml(html) {
-        return html.replaceAll('__SITE_URL__', siteUrl.origin)
+        return html
+          .replaceAll('__SITE_URL__', siteUrl.origin)
+          .replaceAll('__PERSON_NAME__', siteIdentity.name)
+          .replaceAll('__JOB_TITLE__', siteIdentity.jobTitle)
+          .replaceAll('__EMPLOYER__', siteIdentity.employer)
+          .replaceAll('__PERSON_BIO__', siteIdentity.bio)
       },
     },
   ],

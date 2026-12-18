@@ -1,6 +1,8 @@
 # Darshan Bhattarai
 
-Darshan Bhattarai is a full-stack and MERN developer based in Pokhara, Nepal. He works at codeWithKeen and studies Software Engineering at Gandaki College of Engineering and Science, affiliated with Pokhara University.
+Darshan Bhattarai is a Full-Stack MERN Developer based in Pokhara, Nepal, and works at codeWithKeen. He builds web projects with React, Node.js, Express.js, and MongoDB.
+
+He studies Software Engineering at Gandaki College of Engineering and Science, affiliated with Pokhara University.
 
 ## Skills
 

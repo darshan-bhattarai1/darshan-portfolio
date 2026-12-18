@@ -8,6 +8,7 @@ import {
   interactiveButtonClasses,
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
+import { siteIdentity } from "../siteIdentity.js";
 
 export default function Hero() {
   const handlePointerMove = (event) => {
@@ -80,7 +81,8 @@ export default function Hero() {
             data-section-build="type"
             style={{ "--reveal-delay": "40ms" }}
           >
-            Full-Stack Developer <span className="text-[#dda9c2]">·</span> Pokhara, Nepal
+            {siteIdentity.jobTitle} <span className="text-[#dda9c2]">·</span>{" "}
+            {siteIdentity.location}
           </p>
           <h1
             aria-label="Darshan Bhattarai"

@@ -1,3 +1,6 @@
+import { projects } from "../src/projectData.js";
+import { siteIdentity } from "../src/siteIdentity.js";
+
 export const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (character) => {
     const entities = {
@@ -31,24 +34,75 @@ const createStackIcon = (technology) => {
 };
 
 export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
-  const title = `${project.name} | Darshan Bhattarai, Full-Stack Developer`;
+  const title = `${project.name} | ${siteIdentity.jobTitle}, ${siteIdentity.name}`;
   const description = project.description;
   const canonicalUrl = `${siteUrl}/projects/${project.slug}/`;
   const imageUrl = project.previewImage
     ? `${siteUrl}${project.previewImage}`
     : `${siteUrl}/og-image.png`;
   const imageAlt = project.previewAlt ?? `${project.name} project preview`;
+  const imageWidth = project.previewWidth ?? 1200;
+  const imageHeight = project.previewHeight ?? 630;
+  const projectStack = project.stack ?? project.focus ?? [];
+  const projectFacts = [
+    ["What", project.description],
+    ["Why", project.problem],
+    ["Stack", projectStack.join(", ")],
+    ["Role", project.role],
+    ["Status", project.status],
+  ]
+    .map(
+      ([label, value]) =>
+        `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`,
+    )
+    .join("\n            ");
+  const relatedProjects = projects
+    .filter(({ slug }) => slug !== project.slug)
+    .map(
+      (relatedProject) =>
+        `<li><a href="/projects/${escapeHtml(relatedProject.slug)}/">${escapeHtml(relatedProject.name)} case study</a></li>`,
+    )
+    .join("\n          ");
+  const workSchema =
+    project.status === "LIVE" && project.url
+      ? project.type === "application"
+        ? {
+            "@type": "SoftwareApplication",
+            "@id": `${canonicalUrl}#live-project`,
+            name: project.name,
+            description,
+            url: project.url,
+            applicationCategory: "ShoppingApplication",
+            operatingSystem: "Web",
+            author: { "@id": `${siteUrl}/#person` },
+          }
+        : {
+            "@type": "WebSite",
+            "@id": `${canonicalUrl}#live-project`,
+            name: project.name,
+            description,
+            url: project.url,
+            creator: { "@id": `${siteUrl}/#person` },
+          }
+      : undefined;
   const schemaJson = JSON.stringify(
     {
       "@context": "https://schema.org",
       "@graph": [
+        ...(workSchema ? [workSchema] : []),
         {
           "@type": "CreativeWork",
           "@id": `${canonicalUrl}#creativework`,
           name: project.name,
           description,
           url: canonicalUrl,
-          image: imageUrl,
+          image: {
+            "@type": "ImageObject",
+            url: imageUrl,
+            width: imageWidth,
+            height: imageHeight,
+            caption: imageAlt,
+          },
           author: {
             "@id": `${siteUrl}/#person`,
           },
@@ -174,6 +228,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/darshan-favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#09090d" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Darshan Bhattarai" />
@@ -181,6 +236,8 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:image" content="${escapeHtml(imageUrl)}" />
+    <meta property="og:image:width" content="${imageWidth}" />
+    <meta property="og:image:height" content="${imageHeight}" />
     <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
@@ -198,7 +255,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <header class="case-study-header">
       <nav class="case-study-nav" aria-label="Project navigation">
         <a href="/" class="case-study-site-name">Darshan <span>Bhattarai</span></a>
-        <a href="/#projects" class="case-study-nav-link">All projects</a>
+        <a href="/#projects" class="case-study-nav-link">Browse all projects</a>
       </nav>
     </header>
     <main class="case-study-main" style="--project-accent:${escapeHtml(project.accent ?? "#dda9c2")}">
@@ -214,6 +271,9 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
             </div>
             <h1 id="project-title" class="case-study-title">${escapeHtml(project.name)}</h1>
             <p class="case-study-summary">${escapeHtml(project.description)}</p>
+            <section class="case-study-project-facts mt-6 grid gap-2 text-sm leading-6 text-white/65" aria-label="${escapeHtml(project.name)} project facts">
+              ${projectFacts}
+            </section>
             <div class="case-study-actions">
               ${projectAction}
               <a class="case-study-secondary-link" href="/#projects">Explore other work</a>
@@ -229,10 +289,16 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
             ${projectVisual}
           </div>
         </section>
+        <nav class="case-study-related mt-10 border-t border-white/10 pt-8" aria-label="Related project case studies">
+          <h2 class="case-study-section-title">Related projects</h2>
+          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/65">
+            ${relatedProjects}
+          </ul>
+        </nav>
       </article>
     </main>
     <footer class="case-study-footer">
-      <span>Darshan Bhattarai <i aria-hidden="true">·</i> Full-Stack Developer based in Pokhara, Nepal</span>
+      <span>${escapeHtml(siteIdentity.bio)}</span>
       <a href="/#projects">Back to all projects</a>
     </footer>
   </body>

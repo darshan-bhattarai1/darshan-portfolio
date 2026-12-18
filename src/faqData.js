@@ -2,7 +2,7 @@ export const faqEntries = [
   {
     question: "Who is Darshan Bhattarai?",
     answer:
-      "Darshan Bhattarai is a full-stack developer based in Pokhara, Nepal, and works at codeWithKeen. He builds web projects using React, JavaScript, Tailwind CSS, Node.js, Express.js, MongoDB, and related tools. His portfolio documents live websites, applications in development, and earlier project work.",
+      "Darshan Bhattarai is a Full-Stack MERN Developer based in Pokhara, Nepal, and works at codeWithKeen. He builds web projects with React, Node.js, Express.js, and MongoDB. His portfolio also documents JavaScript, Tailwind CSS, Mongoose, Vite, live websites, applications in development, and earlier project work.",
   },
   {
     question: "What technologies does Darshan use?",

@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { faqEntries } from "../src/faqData.js";
 import { projects } from "../src/projectData.js";
+import { siteIdentity } from "../src/siteIdentity.js";
 import {
   createProjectPage,
   escapeHtml,
@@ -29,6 +30,10 @@ if (!stylesheetLinks) {
   throw new Error("Could not find the built stylesheet link in dist/index.html.");
 }
 
+if (!indexHtml.includes(siteIdentity.bio)) {
+  throw new Error("The homepage must include the shared profile bio in rendered HTML.");
+}
+
 const indexJsonLd = [...indexHtml.matchAll(
   /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
 )].map(([, json]) => JSON.parse(json));
@@ -48,13 +53,93 @@ if (JSON.stringify(faqPage?.mainEntity) !== JSON.stringify(expectedFaq)) {
   throw new Error("Homepage FAQPage JSON-LD must match the visible FAQ entries.");
 }
 
+const personSchema = indexJsonLd
+  .flatMap((schema) => schema["@graph"] ?? [schema])
+  .find((schema) => schema["@type"] === "Person");
+const expectedWorkExamples = projects
+  .filter((project) => project.status === "LIVE" && project.url)
+  .map(({ name, url }) => url);
+
+if (
+  personSchema?.name !== siteIdentity.name ||
+  personSchema?.jobTitle !== siteIdentity.jobTitle ||
+  personSchema?.description !== siteIdentity.bio ||
+  personSchema?.worksFor?.name !== siteIdentity.employer ||
+  personSchema?.address?.addressLocality !== siteIdentity.location.split(",")[0] ||
+  JSON.stringify(personSchema?.workExample?.map(({ url }) => url)) !==
+    JSON.stringify(expectedWorkExamples)
+) {
+  throw new Error("Person schema is inconsistent with the shared site identity or live projects.");
+}
+
+for (const file of ["llms.txt", "llms-full.txt"]) {
+  const content = await readFile(new URL(`../public/${file}`, import.meta.url), "utf8");
+  if (!content.includes(siteIdentity.bio)) {
+    throw new Error(`${file} must include the exact shared profile bio.`);
+  }
+}
+
 for (const project of projects) {
   const projectDirectory = new URL(`projects/${project.slug}/`, distPath);
   await mkdir(projectDirectory, { recursive: true });
+  const projectHtml = createProjectPage(project, {
+    siteUrl,
+    stylesheetLinks,
+  });
+  if (
+    !projectHtml.includes(siteIdentity.bio) ||
+    !projectHtml.includes(`What:</strong> ${escapeHtml(project.description)}`) ||
+    !projectHtml.includes(`Why:</strong> ${escapeHtml(project.problem)}`) ||
+    !projectHtml.includes(
+      `Stack:</strong> ${escapeHtml((project.stack ?? project.focus).join(", "))}`,
+    ) ||
+    !projectHtml.includes(`Role:</strong> ${escapeHtml(project.role)}`) ||
+    !projectHtml.includes(`Status:</strong> ${escapeHtml(project.status)}`)
+  ) {
+    throw new Error(`${project.name} page must include its project facts and shared profile bio.`);
+  }
+  const projectImageTags = [...projectHtml.matchAll(/<img\b[^>]*>/g)].map(
+    ([tag]) => tag,
+  );
+  if (
+    projectImageTags.some(
+      (tag) =>
+        !/\balt="[^"]*"/.test(tag) ||
+        !/\bwidth="[^"]+"/.test(tag) ||
+        !/\bheight="[^"]+"/.test(tag),
+    )
+  ) {
+    throw new Error(`${project.name} page images must include alt text, width, and height.`);
+  }
   await writeFile(
     new URL("index.html", projectDirectory),
-    createProjectPage(project, { siteUrl, stylesheetLinks }),
+    projectHtml,
   );
+}
+
+for (const project of projects) {
+  const caseStudyUrl = `/projects/${project.slug}/`;
+  if (!indexHtml.includes(`href="${caseStudyUrl}"`)) {
+    throw new Error(`Homepage must link to the ${project.name} case study.`);
+  }
+}
+
+const notFoundPath = new URL("404.html", distPath);
+const notFoundHtml = await readFile(notFoundPath, "utf8");
+if (!/<meta\s+name="robots"\s+content="noindex"/i.test(notFoundHtml)) {
+  throw new Error("The 404 page must include a noindex robots directive.");
+}
+
+const imageTags = [...indexHtml.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+if (
+  imageTags.some(
+    (tag) =>
+      !/\balt="[^"]*"/.test(tag) ||
+      !/\bwidth="[^"]+"/.test(tag) ||
+      !/\bheight="[^"]+"/.test(tag),
+  )
+) {
+  throw new Error("Every homepage image must include alt text, width, and height.");
 }
 
 const buildDate = new Date().toISOString().slice(0, 10);
