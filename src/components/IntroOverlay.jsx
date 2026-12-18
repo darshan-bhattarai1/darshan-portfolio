@@ -209,13 +209,24 @@ export default function IntroOverlay() {
     const previousOverflow = document.body.style.overflow;
     const portfolioContent = document.querySelector(".portfolio-content");
     const wasInert = portfolioContent?.inert ?? false;
+    const previousAriaHidden = portfolioContent?.getAttribute("aria-hidden");
     document.documentElement.classList.remove("intro-pending");
     document.body.style.overflow = "hidden";
-    if (portfolioContent) portfolioContent.inert = true;
+    if (portfolioContent) {
+      portfolioContent.inert = true;
+      portfolioContent.setAttribute("aria-hidden", "true");
+    }
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      if (portfolioContent) portfolioContent.inert = wasInert;
+      if (portfolioContent) {
+        portfolioContent.inert = wasInert;
+        if (previousAriaHidden === null) {
+          portfolioContent.removeAttribute("aria-hidden");
+        } else if (previousAriaHidden !== undefined) {
+          portfolioContent.setAttribute("aria-hidden", previousAriaHidden);
+        }
+      }
     };
   }, [visible]);
 
@@ -319,6 +330,7 @@ export default function IntroOverlay() {
     <div
       ref={overlayRef}
       className={`site-intro pointer-events-none fixed inset-0 z-100 overflow-hidden bg-transparent${running ? " is-running" : ""}${revealing ? " is-revealing" : ""}`}
+      role="main"
       style={{
         "--drop-x": `${dropPosition.x}px`,
         "--drop-y": `${dropPosition.y}px`,
