@@ -135,7 +135,7 @@ function CodeLine({ line, index, typedCharacters }) {
   );
   return (
     <div className="grid min-h-[1.5em] grid-cols-[48px_minmax(0,1fr)] items-start whitespace-pre max-[600px]:grid-cols-[33px_1fr]">
-      <span className="select-none pr-[13px] text-right text-[#62646d]" aria-hidden="true">
+      <span className="select-none pr-3.25 text-right text-[#62646d]" aria-hidden="true">
         {index + 1}
       </span>
       <code className="min-w-0 whitespace-pre font-[inherit]">
@@ -174,7 +174,7 @@ function CodeLine({ line, index, typedCharacters }) {
         })}
         {typedCharacters >= lineStart &&
           typedCharacters <= lineStart + lineLengths[index] && (
-            <span className="ml-px inline-block h-[1em] w-[2px] animate-code-caret-blink align-[-0.12em] bg-[#f0a36d]" />
+            <span className="ml-px inline-block h-[1em] w-0.5 animate-code-caret-blink align-[-0.12em] bg-[#f0a36d]" />
           )}
       </code>
     </div>
@@ -314,14 +314,14 @@ export default function IntroOverlay() {
   return (
     <div
       ref={overlayRef}
-      className={`site-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-transparent${running ? " is-running" : ""}${revealing ? " is-revealing" : ""}`}
+      className={`site-intro pointer-events-none fixed inset-0 z-100 overflow-hidden bg-transparent${running ? " is-running" : ""}${revealing ? " is-revealing" : ""}`}
       style={{
         "--drop-x": `${dropPosition.x}px`,
         "--drop-y": `${dropPosition.y}px`,
       }}
     >
       <div
-        className="pointer-events-none absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_78%_72%,rgb(179_91_51/17%),transparent_43%),linear-gradient(145deg,#17100c_0%,#090706_56%,#1b100b_100%)] [.is-revealing_&]:animate-water-open [.is-revealing_&]:[mask-image:radial-gradient(circle_at_var(--drop-x)_var(--drop-y),transparent_0,transparent_var(--water-radius),rgb(0_0_0/92%)_calc(var(--water-radius)+20px),#000_calc(var(--water-radius)+54px))] [.is-revealing_&]:[-webkit-mask-image:radial-gradient(circle_at_var(--drop-x)_var(--drop-y),transparent_0,transparent_var(--water-radius),rgb(0_0_0/92%)_calc(var(--water-radius)+20px),#000_calc(var(--water-radius)+54px))]"
+        className="pointer-events-none absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_78%_72%,rgb(179_91_51/17%),transparent_43%),linear-gradient(145deg,#17100c_0%,#090706_56%,#1b100b_100%)] in-[.is-revealing]:animate-water-open in-[.is-revealing]:mask-[radial-gradient(circle_at_var(--drop-x)_var(--drop-y),transparent_0,transparent_var(--water-radius),rgb(0_0_0/92%)_calc(var(--water-radius)+20px),#000_calc(var(--water-radius)+54px))] in-[.is-revealing]:[-webkit-mask-image:radial-gradient(circle_at_var(--drop-x)_var(--drop-y),transparent_0,transparent_var(--water-radius),rgb(0_0_0/92%)_calc(var(--water-radius)+20px),#000_calc(var(--water-radius)+54px))]"
         onAnimationEnd={(event) => {
           if (
             event.target === event.currentTarget &&
@@ -331,19 +331,19 @@ export default function IntroOverlay() {
           }
         }}
       >
-        <div className="absolute inset-0 z-[1] grid place-items-center px-4 max-[600px]:px-0">
-          <div className="pointer-events-auto relative z-[3] flex h-[min(56vh,680px)] w-[min(840px,92vw)] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#17181d] [--editor-tilt-x:0deg] [--editor-tilt-y:0deg] shadow-[0_32px_80px_rgb(0_0_0/55%),0_0_0_1px_rgb(255_255_255/10%),inset_0_1px_rgb(255_255_255/10%)] animate-editor-arrive [.is-running_&]:animate-editor-run max-[600px]:h-[52vh] max-[600px]:w-screen max-[600px]:rounded-none">
-            <div className="grid min-h-[34px] grid-cols-[54px_1fr_auto] items-center gap-2 border-b border-[#2b2d34] bg-[#1b1c21] px-[10px] py-0 max-[600px]:min-h-[42px] max-[600px]:grid-cols-[54px_1fr_auto] max-[600px]:gap-[7px] max-[600px]:px-[9px]">
-              <div className="flex items-center gap-[7px] max-[600px]:gap-1" aria-hidden="true">
-                <span className="h-[9px] w-[9px] rounded-full bg-[#e16c68] max-[600px]:h-[7px] max-[600px]:w-[7px]" />
-                <span className="h-[9px] w-[9px] rounded-full bg-[#e7bd60] max-[600px]:h-[7px] max-[600px]:w-[7px]" />
-                <span className="h-[9px] w-[9px] rounded-full bg-[#65b77b] max-[600px]:h-[7px] max-[600px]:w-[7px]" />
+        <div className="absolute inset-0 z-1 grid place-items-center px-4 max-[600px]:px-0">
+          <div className="pointer-events-auto relative z-3 flex h-[min(56vh,680px)] w-[min(840px,92vw)] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#17181d] [--editor-tilt-x:0deg] [--editor-tilt-y:0deg] shadow-[0_32px_80px_rgb(0_0_0/55%),0_0_0_1px_rgb(255_255_255/10%),inset_0_1px_rgb(255_255_255/10%)] animate-editor-arrive in-[.is-running]:animate-editor-run max-[600px]:h-[52vh] max-[600px]:w-screen max-[600px]:rounded-none">
+            <div className="grid min-h-8.5 grid-cols-[54px_1fr_auto] items-center gap-2 border-b border-[#2b2d34] bg-[#1b1c21] px-2.5 py-0 max-[600px]:min-h-10.5 max-[600px]:grid-cols-[54px_1fr_auto] max-[600px]:gap-1.75 max-[600px]:px-2.25">
+              <div className="flex items-center gap-1.75 max-[600px]:gap-1" aria-hidden="true">
+                <span className="h-2.25 w-2.25 rounded-full bg-[#e16c68] max-[600px]:h-1.75 max-[600px]:w-1.75" />
+                <span className="h-2.25 w-2.25 rounded-full bg-[#e7bd60] max-[600px]:h-1.75 max-[600px]:w-1.75" />
+                <span className="h-2.25 w-2.25 rounded-full bg-[#65b77b] max-[600px]:h-1.75 max-[600px]:w-1.75" />
               </div>
-              <div className="overflow-hidden text-center text-[11px] whitespace-nowrap text-ellipsis text-[#a4a5ad] [font-family:var(--font-sans)] max-[600px]:text-[9px]" aria-hidden="true">darshan-portfolio / src / App.jsx</div>
+              <div className="overflow-hidden text-center text-[11px] whitespace-nowrap text-ellipsis text-[#a4a5ad] font-sans max-[600px]:text-[9px]" aria-hidden="true">darshan-portfolio / src / App.jsx</div>
               <button
                 ref={runButtonRef}
                 type="button"
-                className={`pointer-events-auto inline-flex min-h-11 items-center gap-[7px] px-[11px] py-0 border border-[#475347] rounded-[6px] bg-[#283329] text-[#c8efb5] cursor-pointer [font-family:var(--font-sans)] text-[11px] font-semibold transition-[transform,background,box-shadow] duration-100 ${running ? "translate-y-px scale-[0.96] bg-[#3a523b] shadow-[inset_0_2px_4px_rgb(0_0_0/45%)]" : ""}`}
+                className={`pointer-events-auto inline-flex min-h-11 items-center gap-1.75 px-2.75 py-0 border border-[#475347] rounded-md bg-[#283329] text-[#c8efb5] cursor-pointer font-sans text-[11px] font-semibold transition-[transform,background,box-shadow] duration-100 ${running ? "translate-y-px scale-[0.96] bg-[#3a523b] shadow-[inset_0_2px_4px_rgb(0_0_0/45%)]" : ""}`}
                 onClick={() => {
                   if (running) return;
                   const bounds = runButtonRef.current?.getBoundingClientRect();
@@ -368,21 +368,21 @@ export default function IntroOverlay() {
                 Run
               </button>
             </div>
-            <div className="flex min-h-0 flex-1 max-[600px]:min-h-0 [@media_(max-height:560px)]:min-h-[240px]">
-              <aside className="flex w-[112px] flex-[0_0_112px] flex-col gap-[11px] border-r border-[#292b32] px-[10px] py-[13px] text-[10px] text-[#92949e] [font-family:var(--font-sans)] [&>p]:mb-[5px] [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#737681] [&>p]:tracking-[0.1em] max-[600px]:hidden [@media_(max-height:560px)]:gap-[7px] [@media_(max-height:560px)]:py-[10px]" aria-hidden="true">
+            <div className="flex min-h-0 flex-1 max-[600px]:min-h-0 [@media_(max-height:560px)]:min-h-60">
+              <aside className="flex w-28 flex-[0_0_112px] flex-col gap-2.75 border-r border-[#292b32] px-2.5 py-3.25 text-[10px] text-[#92949e] font-sans [&>p]:mb-1.25 [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#737681] [&>p]:tracking-widest max-[600px]:hidden [@media_(max-height:560px)]:gap-1.75 [@media_(max-height:560px)]:py-2.5" aria-hidden="true">
                 <p>EXPLORER</p>
                 <span className="text-[#c4c5cb]">⌄ &nbsp;darshan-portfolio</span>
-                <span className="pl-[18px]">◧ &nbsp;src</span>
-                <span className="-ml-[12px] bg-[#24262d] px-[12px] py-[6px] pl-[30px] text-[#ececf0]">App.jsx</span>
-                <span className="pl-[18px]">index.css</span>
+                <span className="pl-4.5">◧ &nbsp;src</span>
+                <span className="-ml-3 bg-[#24262d] px-3 py-1.5 pl-7.5 text-[#ececf0]">App.jsx</span>
+                <span className="pl-4.5">index.css</span>
               </aside>
               <div className="min-w-0 flex-1">
-                <div className="flex h-[29px] items-center justify-between border-b border-[#292b32] px-[14px] py-0 font-[var(--font-sans)] text-[11px] text-[#dedfe4]" aria-hidden="true">
+                <div className="flex h-7.25 items-center justify-between border-b border-[#292b32] px-3.5 py-0 font-sans text-[11px] text-[#dedfe4]" aria-hidden="true">
                   <span>App.jsx</span>
                   <span className="text-[14px] text-[#7d7f88]" aria-hidden="true">×</span>
                 </div>
-                <div className="h-[24px] px-[12px] pt-[6px] font-[var(--font-sans)] text-[10px] text-[#80828c]" aria-hidden="true">src &nbsp;›&nbsp; App.jsx</div>
-                <div className="px-0 pb-[18px] pt-[9px] font-[ui-monospace,SFMono-Regular,Menlo,monospace] text-[clamp(10px,1.12vw,13px)] leading-[1.5] text-[#e8dbce] max-[600px]:text-[clamp(8px,2.5vw,10px)]" aria-hidden="true">
+                <div className="h-6 px-3 pt-1.5 font-sans text-[10px] text-[#80828c]" aria-hidden="true">src &nbsp;›&nbsp; App.jsx</div>
+                <div className="px-0 pb-4.5 pt-2.25 font-mono text-[clamp(10px,1.12vw,13px)] leading-normal text-[#e8dbce] max-[600px]:text-[clamp(8px,2.5vw,10px)]" aria-hidden="true">
                   {codeLines.map((line, index) => (
                     <CodeLine
                       line={line}
@@ -394,19 +394,19 @@ export default function IntroOverlay() {
                 </div>
               </div>
             </div>
-            <div className="flex h-[20px] items-center justify-between bg-[#24262d] px-[12px] py-0 [font-family:var(--font-sans)] text-[9px] text-[#a4a5ad] max-[600px]:text-[8px]" aria-hidden="true">
+            <div className="flex h-5 items-center justify-between bg-[#24262d] px-3 py-0 font-sans text-[9px] text-[#a4a5ad] max-[600px]:text-[8px]" aria-hidden="true">
               <span>JavaScript · JSX</span>
               <span>UTF-8</span>
             </div>
-            <div className="pointer-events-none absolute z-[4] right-0 bottom-0 left-0 h-[2px] overflow-hidden bg-[rgb(255_255_255/10%)]" aria-hidden="true">
+            <div className="pointer-events-none absolute z-4 right-0 bottom-0 left-0 h-0.5 overflow-hidden bg-[rgb(255_255_255/10%)]" aria-hidden="true">
               <span className="block h-full w-full origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] transition-transform duration-120" style={{ transform: `scaleX(${loadingProgress / 100})` }} />
             </div>
           </div>
         </div>
       </div>
-      <div className="fixed z-[20] top-[clamp(14px,3vh,28px)] left-1/2 flex -translate-x-1/2 items-center gap-[9px] whitespace-nowrap [font-family:var(--font-sans)] text-[10px] tracking-[0.12em] uppercase text-[#e0d1c4] [.is-running_&]:opacity-0 [.is-running_&]:transition-opacity [.is-running_&]:duration-350 max-[600px]:top-[14px] max-[600px]:gap-[6px] max-[600px]:text-[8px]" aria-hidden="true">
+      <div className="fixed z-20 top-[clamp(14px,3vh,28px)] left-1/2 flex -translate-x-1/2 items-center gap-2.25 whitespace-nowrap font-sans text-[10px] tracking-[0.12em] uppercase text-[#e0d1c4] in-[.is-running]:opacity-0 in-[.is-running]:transition-opacity in-[.is-running]:duration-350 max-[600px]:top-3.5 max-[600px]:gap-1.5 max-[600px]:text-[8px]" aria-hidden="true">
         {!codeFinished && (
-          <span className="h-[9px] w-[9px] rounded-full border-[1.5px] border-[#52545d] border-t-[#e6a1ba] animate-spin" />
+          <span className="h-2.25 w-2.25 rounded-full border-[1.5px] border-[#52545d] border-t-[#e6a1ba] animate-spin" />
         )}
         <span>
           {running
@@ -415,7 +415,7 @@ export default function IntroOverlay() {
               ? "Ready to run"
               : "Loading portfolio"}
         </span>
-        <span className="tracking-[0.02em] text-[#e5a16b] [font-family:ui-monospace,SFMono-Regular,Menlo,monospace]">{loadingProgress}%</span>
+        <span className="tracking-[0.02em] text-[#e5a16b] font-mono">{loadingProgress}%</span>
       </div>
       <div className="sr-only" role="status" aria-live="polite">
         {running
@@ -425,7 +425,7 @@ export default function IntroOverlay() {
             : "Loading portfolio intro."}
       </div>
       <button
-        className="pointer-events-auto fixed z-[20] top-[clamp(14px,3vh,28px)] right-[clamp(16px,4vw,48px)] inline-flex min-h-[44px] items-center gap-[9px] rounded-full border border-[rgb(255_255_255/22%)] bg-[rgb(18_19_24/82%)] px-[16px] py-0 text-[12px] text-[rgb(255_255_255/88%)] shadow-[0_8px_24px_rgb(0_0_0/28%)] backdrop-blur-[14px] [font-family:var(--font-sans)] transition-[background-color,border-color,color] duration-180 hover:border-[rgb(221_169_194/55%)] hover:bg-[rgb(38_29_38/92%)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2] max-[600px]:top-[48px]"
+        className="pointer-events-auto fixed z-20 top-[clamp(14px,3vh,28px)] right-[clamp(16px,4vw,48px)] inline-flex min-h-11 items-center gap-2.25 rounded-full border border-[rgb(255_255_255/22%)] bg-[rgb(18_19_24/82%)] px-4 py-0 text-[12px] text-[rgb(255_255_255/88%)] shadow-[0_8px_24px_rgb(0_0_0/28%)] backdrop-blur-[14px] font-sans transition-[background-color,border-color,color] duration-180 hover:border-[rgb(221_169_194/55%)] hover:bg-[rgb(38_29_38/92%)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2] max-[600px]:top-12"
         type="button"
         onClick={() => setVisible(false)}
       >
@@ -433,11 +433,11 @@ export default function IntroOverlay() {
       </button>
       {dropStage !== "idle" && (
         <div
-          className={`pointer-events-none fixed z-[14] h-[42px] w-[32px] opacity-0 ${dropStage === "falling" ? "animate-water-drop-fall" : "animate-water-drop-impact"}`}
+          className={`pointer-events-none fixed z-14 h-10.5 w-8 opacity-0 ${dropStage === "falling" ? "animate-water-drop-fall" : "animate-water-drop-impact"}`}
           style={{ left: dropPosition.x, top: dropPosition.y }}
           aria-hidden="true"
         >
-          <svg className="block h-full w-full [filter:drop-shadow(0_0_12px_rgb(238_145_87/58%))]" viewBox="0 0 64 80" aria-hidden="true">
+          <svg className="block h-full w-full filter-[drop-shadow(0_0_12px_rgb(238_145_87/58%))]" viewBox="0 0 64 80" aria-hidden="true">
             <defs>
               <linearGradient id="intro-drop-color" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#52e5ff" />
@@ -460,8 +460,8 @@ export default function IntroOverlay() {
           </svg>
         </div>
       )}
-      <aside className="pointer-events-none fixed z-[12] bottom-[clamp(22px,4vh,38px)] left-1/2 flex w-[min(700px,88vw)] -translate-x-1/2 items-baseline gap-[12px] border-0 border-l border-l-[rgb(229_161_107/45%)] pl-[12px] pt-[7px] [font-family:var(--font-sans)] text-[#e9e1d9] animate-intro-joke-arrive [.is-running_&]:opacity-0 [.is-running_&]:transition-opacity [.is-running_&]:duration-350 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-[3px] max-[600px]:pl-[10px]" aria-label="A developer joke for this visit">
-        <span className="flex-none [font-family:ui-monospace,SFMono-Regular,Menlo,monospace] text-[9px] tracking-[0.08em] uppercase text-[#b6a393]">A quick one while I build</span>
+      <aside className="pointer-events-none fixed z-12 bottom-[clamp(22px,4vh,38px)] left-1/2 flex w-[min(700px,88vw)] -translate-x-1/2 items-baseline gap-3 border-0 border-l border-l-[rgb(229_161_107/45%)] pl-3 pt-1.75 font-sans text-[#e9e1d9] animate-intro-joke-arrive in-[.is-running]:opacity-0 in-[.is-running]:transition-opacity in-[.is-running]:duration-350 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-0.75 max-[600px]:pl-2.5" aria-label="A developer joke for this visit">
+        <span className="flex-none font-mono text-[9px] tracking-[0.08em] uppercase text-[#b6a393]">A quick one while I build</span>
         <p className="min-w-0 flex-[1_1_auto] m-0 text-[11px] leading-[1.55] max-[600px]:w-full">{introJoke}</p>
       </aside>
     </div>
