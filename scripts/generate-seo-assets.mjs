@@ -34,12 +34,42 @@ if (!indexHtml.includes(siteIdentity.bio)) {
   throw new Error("The homepage must include the shared profile bio in rendered HTML.");
 }
 
+const homepageDescriptionTags = [
+  /<meta\s+name="description"\s+content="([^"]*)"/s,
+  /<meta\s+property="og:description"\s+content="([^"]*)"/s,
+  /<meta\s+name="twitter:description"\s+content="([^"]*)"/s,
+].map((pattern) => indexHtml.match(pattern)?.[1]);
+
+if (
+  siteIdentity.seoTitle.length >= 60 ||
+  siteIdentity.metaDescription.length >= 155 ||
+  !indexHtml.includes(`<title>${siteIdentity.seoTitle}</title>`) ||
+  homepageDescriptionTags.some(
+    (description) => description !== siteIdentity.metaDescription,
+  )
+) {
+  throw new Error("Homepage SEO title and description must match their configured values and length limits.");
+}
+
 const indexJsonLd = [...indexHtml.matchAll(
   /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
 )].map(([, json]) => JSON.parse(json));
 const faqPage = indexJsonLd
   .flatMap((schema) => schema["@graph"] ?? [schema])
   .find((schema) => schema["@type"] === "FAQPage");
+const schemaGraph = indexJsonLd.flatMap((schema) => schema["@graph"] ?? [schema]);
+const websiteSchema = schemaGraph.find((schema) => schema["@type"] === "WebSite");
+const profilePageSchema = schemaGraph.find((schema) => schema["@type"] === "ProfilePage");
+const webPageSchema = schemaGraph.find((schema) => schema["@type"] === "WebPage");
+
+if (
+  websiteSchema?.alternateName !== siteIdentity.seoTitle ||
+  profilePageSchema?.name !== siteIdentity.seoTitle ||
+  webPageSchema?.name !== siteIdentity.seoTitle
+) {
+  throw new Error("Homepage structured-data names must match the configured SEO title.");
+}
+
 const expectedFaq = faqEntries.map(({ question, answer }) => ({
   "@type": "Question",
   name: question,

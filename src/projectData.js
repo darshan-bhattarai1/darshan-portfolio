@@ -23,6 +23,8 @@ export const projects = [
     previewHeight: 1100,
     description:
       "A restaurant operations platform in development with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose, covering POS, billing, inventory, orders, customers, and staff workflows.",
+    metaDescription:
+      "ShopBill is a restaurant operations platform in development for POS, billing, inventory, orders, customers, and staff workflows.",
     problem:
       "A restaurant's front desk has to coordinate orders, billing, stock, customer records, and staff tasks without losing track of what is happening. ShopBill is my attempt to bring those connected jobs into one operational flow, so an order, its bill, and its inventory impact can live in the same system.",
     solution:
@@ -63,6 +65,8 @@ export const projects = [
     type: "application",
     description:
       "A live shopping experience built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose, with product discovery and online purchase workflows.",
+    metaDescription:
+      "Zylex Shop is a live shopping experience built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose.",
     problem:
       "An online shop needs to make it straightforward for customers to discover products and move from browsing to a purchase without confusion.",
     solution:
@@ -89,6 +93,8 @@ export const projects = [
     type: "website",
     description:
       "A responsive clinic website built with React, Tailwind CSS, Node.js, Express.js, MongoDB, and Mongoose, featuring clinic information, services, WhatsApp contact, and Google reviews.",
+    metaDescription:
+      "Nawajiwan Vet & Pet Clinic is a responsive website for clinic information, services, WhatsApp contact, and Google reviews.",
     previewImage: "/nawajiwan-project-preview.webp",
     previewAlt:
       "Nawajiwan Vet & Pet Clinic's current website with its Pokhara pet-care hero",
@@ -113,6 +119,8 @@ export const projects = [
     type: "website",
     description:
       "The first website I created for Nawajiwan Vet & Pet Clinic, using React and plain CSS to present clinic information, services and teams, and direct appointment and contact paths.",
+    metaDescription:
+      "The first Nawajiwan Vet & Pet Clinic website used React and CSS to present clinic information, services, teams, and appointment and contact paths.",
     problem:
       "The clinic needed a first online home where pet owners could learn about its veterinary services and reach the team to arrange a visit.",
     solution:

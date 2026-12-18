@@ -35,8 +35,10 @@ const createStackIcon = (technology) => {
 };
 
 export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
-  const title = `${project.name} | ${siteIdentity.jobTitle}, ${siteIdentity.name}`;
+  const fullTitle = `${project.name} | ${siteIdentity.jobTitle}, ${siteIdentity.name}`;
+  const title = fullTitle.length <= 60 ? fullTitle : project.name;
   const description = project.description;
+  const metaDescription = project.metaDescription ?? description;
   const canonicalUrl = `${siteUrl}/projects/${project.slug}/`;
   const imageUrl = project.previewImage
     ? `${siteUrl}${project.previewImage}`
@@ -144,6 +146,9 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
   ) {
     throw new Error(`Project "${project.name ?? "unknown"}" is missing its name, description, or slug.`);
   }
+  if (title.length > 60 || metaDescription.length > 155) {
+    throw new Error(`${project.name} metadata exceeds the title or description length limit.`);
+  }
 
   const initials = project.name
     .split(/\s+/)
@@ -225,7 +230,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(title)}</title>
-    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="description" content="${escapeHtml(metaDescription)}" />
     <meta name="author" content="Darshan Bhattarai" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
@@ -238,14 +243,14 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta property="og:site_name" content="Darshan Bhattarai" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:description" content="${escapeHtml(metaDescription)}" />
     <meta property="og:image" content="${escapeHtml(imageUrl)}" />
     <meta property="og:image:width" content="${imageWidth}" />
     <meta property="og:image:height" content="${imageHeight}" />
     <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
-    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:description" content="${escapeHtml(metaDescription)}" />
     <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

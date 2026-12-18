@@ -131,6 +131,8 @@ export default defineConfig({
           .replaceAll('__PERSON_NAME__', siteIdentity.name)
           .replaceAll('__JOB_TITLE__', siteIdentity.jobTitle)
           .replaceAll('__EMPLOYER__', siteIdentity.employer)
+          .replaceAll('__SEO_TITLE__', siteIdentity.seoTitle)
+          .replaceAll('__META_DESCRIPTION__', siteIdentity.metaDescription)
           .replaceAll('__PERSON_BIO__', siteIdentity.bio)
       },
     },
