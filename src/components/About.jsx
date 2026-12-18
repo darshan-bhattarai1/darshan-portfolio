@@ -5,7 +5,6 @@ import {
   sectionHeadingClasses,
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
-import { faqEntries } from "../faqData.js";
 import { projects } from "../projectData.js";
 import { siteIdentity } from "../siteIdentity.js";
 
@@ -102,6 +101,60 @@ export default function About() {
               </p>
             </div>
 
+            <section
+              aria-labelledby="quick-facts-title"
+              className="mt-10 border-t border-white/12 pt-8 sm:mt-12 sm:pt-10"
+            >
+              <h3
+                id="quick-facts-title"
+                className="font-editorial text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl"
+              >
+                Quick facts
+              </h3>
+              <ul className="mt-5 grid gap-3 text-sm leading-6 text-white/65 sm:grid-cols-2">
+                <li>
+                  Role: {siteIdentity.name} is a {siteIdentity.jobTitle} at{" "}
+                  {siteIdentity.employer}.
+                </li>
+                <li>
+                  Location: {siteIdentity.name} is based in{" "}
+                  {siteIdentity.location}.
+                </li>
+                <li>
+                  Stack: React, Node.js, Express.js, MongoDB, JavaScript,
+                  Tailwind CSS, Mongoose, and Vite.
+                </li>
+                <li>
+                  Live projects:{" "}
+                  {projects
+                    .filter(
+                      (project) => project.status === "LIVE" && project.url,
+                    )
+                    .map((project, index, liveProjects) => (
+                      <span key={project.slug}>
+                        <a
+                          className="text-white underline decoration-white/35 underline-offset-4"
+                          href={`/projects/${project.slug}/`}
+                        >
+                          {project.name}
+                        </a>
+                        {index < liveProjects.length - 1 ? ", " : "."}
+                      </span>
+                    ))}
+                </li>
+                <li>
+                  Contact: email{" "}
+                  <a
+                    className="text-white underline decoration-white/35 underline-offset-4"
+                    href="mailto:darshanbhattarai2007@icloud.com"
+                  >
+                    darshanbhattarai2007@icloud.com
+                  </a>
+                  .
+                </li>
+              </ul>
+            </section>
+
             <dl
               className="mt-12 grid border-y border-white/10 sm:grid-cols-3"
             >
@@ -135,55 +188,6 @@ export default function About() {
             </dl>
           </div>
         </div>
-
-        <section
-          aria-labelledby="quick-facts-title"
-          className="mt-10 border-t border-white/12 pt-8 sm:mt-12 sm:pt-10"
-        >
-          <h3
-            id="quick-facts-title"
-            className="font-editorial text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl"
-          >
-            Quick facts
-          </h3>
-          <ul className="mt-5 grid gap-3 text-sm leading-6 text-white/65 sm:grid-cols-2">
-            <li>
-              Role: {siteIdentity.name} is a {siteIdentity.jobTitle} at{" "}
-              {siteIdentity.employer}.
-            </li>
-            <li>Location: {siteIdentity.name} is based in {siteIdentity.location}.</li>
-            <li>
-              Stack: React, Node.js, Express.js, MongoDB, JavaScript, Tailwind
-              CSS, Mongoose, and Vite.
-            </li>
-            <li>
-              Live projects:{" "}
-              {projects
-                .filter((project) => project.status === "LIVE" && project.url)
-                .map((project, index, liveProjects) => (
-                  <span key={project.slug}>
-                    <a
-                      className="text-white underline decoration-white/35 underline-offset-4"
-                      href={`/projects/${project.slug}/`}
-                    >
-                      {project.name}
-                    </a>
-                    {index < liveProjects.length - 1 ? ", " : "."}
-                  </span>
-                ))}
-            </li>
-            <li>
-              Contact: email{" "}
-              <a
-                className="text-white underline decoration-white/35 underline-offset-4"
-                href="mailto:darshanbhattarai2007@icloud.com"
-              >
-                darshanbhattarai2007@icloud.com
-              </a>
-              .
-            </li>
-          </ul>
-        </section>
 
         <div className="mt-16 sm:mt-24">
           <div
@@ -223,26 +227,6 @@ export default function About() {
           </div>
         </div>
 
-        <section
-          id="faq"
-          aria-labelledby="faq-title"
-          className="mt-10 border-t border-white/12 pt-8 sm:mt-12 sm:pt-10"
-        >
-          <h3
-            id="faq-title"
-            className="font-editorial text-3xl font-normal tracking-[-0.04em] text-white sm:text-4xl"
-          >
-            Quick answers
-          </h3>
-          <div className="mt-7 grid gap-7 sm:grid-cols-2">
-            {faqEntries.map(({ question, answer }) => (
-              <article key={question}>
-                <h4 className="text-sm font-semibold text-white">{question}</h4>
-                <p className="mt-2 text-sm leading-6 text-white/60">{answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
       </div>
     </section>
   );

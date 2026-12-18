@@ -7,6 +7,7 @@ import {
   sectionContentClasses,
   sectionSurfaceClasses,
 } from "./tailwindUtilities.js";
+import FAQ from "./FAQ.jsx";
 
 const email = "darshanbhattarai2007@icloud.com";
 const socialLinks = [
@@ -34,6 +35,7 @@ const socialLinks = [
 
 export default function Contact() {
   return (
+    <>
     <section
       id="contact"
       aria-labelledby="contact-title"
@@ -111,34 +113,46 @@ export default function Contact() {
           </span>
         </a>
 
-        <footer
-          className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/42 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
-        >
-          <p className="m-0" data-section-build="type">
-            Full-Stack Developer <span>·</span> Pokhara, Nepal
-          </p>
-          <div
-            className="contact-social-links inline-flex items-center justify-center gap-[14px]"
-            role="group"
-            aria-label="Social profiles"
-          >
-            {socialLinks.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                className="contact-social-link inline-flex items-center justify-center text-[14px] text-white/75 [transition:color_200ms_ease,filter_200ms_ease,transform_200ms_ease] [&_svg]:text-[#dda9c2] motion-safe:hover:text-white motion-safe:hover:drop-shadow-[0_0_8px_rgba(221,169,194,0.55)] motion-safe:hover:[transform:translate3d(0,-3px,8px)_scale(1.1)]"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                title={label}
-              >
-                <Icon aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <p className="m-0 text-right max-[767px]:col-span-full max-[767px]:text-left" data-section-build="type">© 2026 Darshan Bhattarai</p>
-        </footer>
       </div>
     </section>
+    <FAQ />
+    <div
+      className={`${sectionContentClasses} contact-footer-scope relative mx-auto max-w-300 px-6 pb-24 sm:pb-32 lg:px-0`}
+    >
+      <SectionBuildAnimation rootSelector=".contact-footer-scope" />
+      <footer
+        className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/42 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
+      >
+        <p className="m-0" data-section-build="type">
+          Full-Stack Developer <span>·</span> Pokhara, Nepal
+        </p>
+        <div
+          className="contact-social-links inline-flex items-center justify-center gap-[14px]"
+          role="group"
+          aria-label="Social profiles"
+        >
+          {socialLinks.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              className="contact-social-link inline-flex items-center justify-center text-[14px] text-white/75 [transition:color_200ms_ease,filter_200ms_ease,transform_200ms_ease] [&_svg]:text-[#dda9c2] motion-safe:hover:text-white motion-safe:hover:drop-shadow-[0_0_8px_rgba(221,169,194,0.55)] motion-safe:hover:[transform:translate3d(0,-3px,8px)_scale(1.1)]"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+            >
+              <Icon aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <p
+          className="m-0 text-right max-[767px]:col-span-full max-[767px]:text-left"
+          data-section-build="type"
+        >
+          © 2026 Darshan Bhattarai
+        </p>
+      </footer>
+    </div>
+    </>
   );
 }
