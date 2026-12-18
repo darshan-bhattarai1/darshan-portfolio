@@ -207,6 +207,7 @@ export default function IntroOverlay() {
     if (!visible) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    document.documentElement.classList.remove("intro-pending");
     document.body.style.overflow = "hidden";
 
     return () => {

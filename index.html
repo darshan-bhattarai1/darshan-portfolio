@@ -2,6 +2,27 @@
 <html lang="en" class="overflow-x-clip bg-[#09090d] scroll-auto scroll-pt-24 [&.lenis]:h-auto [&.lenis_body]:h-auto [&.lenis:not(.lenis-autoToggle).lenis-stopped]:overflow-clip [&.lenis_[data-lenis-prevent]]:overscroll-contain [&.lenis_[data-lenis-prevent-wheel]]:overscroll-contain [&.lenis_[data-lenis-prevent-touch]]:overscroll-contain [&.lenis_[data-lenis-prevent-vertical]]:overscroll-contain [&.lenis_[data-lenis-prevent-horizontal]]:overscroll-contain [&.lenis_iframe]:pointer-events-none [&.lenis-autoToggle]:[transition-property:overflow] [&.lenis-autoToggle]:duration-[1ms] [&.lenis-autoToggle]:transition-discrete">
   <head>
     <meta charset="UTF-8" />
+    <style>
+      html.intro-pending .portfolio-content,
+      html.intro-pending .page-scroll-progress {
+        visibility: hidden;
+      }
+      html.intro-pending::after {
+        position: fixed;
+        z-index: 100;
+        inset: 0;
+        background: #090706;
+        content: "";
+      }
+    </style>
+    <script>
+      if (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        (!window.location.hash || window.location.hash === "#home")
+      ) {
+        document.documentElement.classList.add("intro-pending");
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="64x64" href="/darshan-favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />

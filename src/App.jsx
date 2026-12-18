@@ -1,5 +1,5 @@
 
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -8,9 +8,6 @@ import Skills from "./components/Skills.jsx";
 import Contact from "./components/Contact.jsx";
 import GalaxyBackground from "./components/GalaxyBackground.jsx";
 import TargetCursor from "./components/TargetCursor.jsx";
-import useAfterPaintIdle from "./hooks/useAfterPaintIdle.js";
-
-const IntroOverlay = lazy(() => import("./components/IntroOverlay.jsx"));
 
 const revealBaseUtilities = [
   "[html.motion-ready_&]:pointer-events-none",
@@ -70,12 +67,50 @@ function applyRevealUtilities(node) {
 
 function App() {
   const progressRef = useRef(null);
-  const idleReady = useAfterPaintIdle();
+  const [introEligible] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      (!window.location.hash || window.location.hash === "#home"),
+  );
+  const [IntroOverlay, setIntroOverlay] = useState(null);
   const [scrollReady, setScrollReady] = useState(
     () =>
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const finishIntro = () => root.classList.remove("intro-pending");
+    window.addEventListener("portfolio:intro-finished", finishIntro);
+
+    if (!introEligible) {
+      finishIntro();
+      return () =>
+        window.removeEventListener("portfolio:intro-finished", finishIntro);
+    }
+
+    let cancelled = false;
+    import("./components/IntroOverlay.jsx")
+      .then(({ default: IntroOverlayComponent }) => {
+        if (!cancelled) setIntroOverlay(() => IntroOverlayComponent);
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          console.error(
+            "The intro could not load; showing the portfolio instead.",
+            error,
+          );
+          finishIntro();
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("portfolio:intro-finished", finishIntro);
+    };
+  }, [introEligible]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -245,28 +280,26 @@ function App() {
         className="page-scroll-progress pointer-events-none fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-[linear-gradient(90deg,#f15b68,#efa05e_55%,#9a7cff)] shadow-[0_0_14px_rgba(241,91,104,0.45)] transform-[scaleX(0)] will-change-transform [transition:box-shadow_300ms_ease] after:absolute after:inset-y-0 after:right-0 after:w-13.75 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.7))] after:blur-[3px] after:content-['']"
         aria-hidden="true"
       />
-      {idleReady && scrollReady && (
-        <Suspense fallback={null}>
-          <IntroOverlay />
-        </Suspense>
-      )}
-      <GalaxyBackground />
-      <Navbar />
-      <TargetCursor
-        targetSelector="a, button, [role='button']"
-        cursorColorOnTarget="#dda9c2"
-        spinDuration={2.4}
-        hideDefaultCursor
-        parallaxOn
-      />
+      {introEligible && scrollReady && IntroOverlay && <IntroOverlay />}
+      <div className="portfolio-content">
+        <GalaxyBackground />
+        <Navbar />
+        <TargetCursor
+          targetSelector="a, button, [role='button']"
+          cursorColorOnTarget="#dda9c2"
+          spinDuration={2.4}
+          hideDefaultCursor
+          parallaxOn
+        />
 
-      <main className="relative z-10 overflow-x-clip">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
+        <main className="relative z-10 overflow-x-clip">
+          <Hero />
+          <About />
+          <Projects />
+          <Skills />
+          <Contact />
+        </main>
+      </div>
     </div>
   );
 }
