@@ -135,7 +135,7 @@ function CodeLine({ line, index, typedCharacters }) {
   );
   return (
     <div className="grid min-h-[1.5em] grid-cols-[48px_minmax(0,1fr)] items-start whitespace-pre max-[600px]:grid-cols-[33px_1fr]">
-      <span className="select-none pr-3.25 text-right text-[#62646d]" aria-hidden="true">
+      <span className="select-none pr-3.25 text-right text-[#92949e]" aria-hidden="true">
         {index + 1}
       </span>
       <code className="min-w-0 whitespace-pre font-[inherit]">
@@ -207,11 +207,15 @@ export default function IntroOverlay() {
     if (!visible) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const portfolioContent = document.querySelector(".portfolio-content");
+    const wasInert = portfolioContent?.inert ?? false;
     document.documentElement.classList.remove("intro-pending");
     document.body.style.overflow = "hidden";
+    if (portfolioContent) portfolioContent.inert = true;
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (portfolioContent) portfolioContent.inert = wasInert;
     };
   }, [visible]);
 
@@ -425,7 +429,7 @@ export default function IntroOverlay() {
             : "Loading portfolio intro."}
       </div>
       <button
-        className="pointer-events-auto fixed z-20 top-[clamp(14px,3vh,28px)] right-[clamp(16px,4vw,48px)] inline-flex min-h-11 items-center gap-2.25 rounded-full border border-[rgb(255_255_255/22%)] bg-[rgb(18_19_24/82%)] px-4 py-0 text-[12px] text-[rgb(255_255_255/88%)] shadow-[0_8px_24px_rgb(0_0_0/28%)] backdrop-blur-[14px] font-sans transition-[background-color,border-color,color] duration-180 hover:border-[rgb(221_169_194/55%)] hover:bg-[rgb(38_29_38/92%)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2] max-[600px]:top-12"
+        className="pointer-events-auto fixed z-20 top-[clamp(14px,3vh,28px)] right-[clamp(16px,4vw,48px)] inline-flex min-h-12 items-center gap-2.25 rounded-full border border-[rgb(255_255_255/22%)] bg-[rgb(18_19_24/82%)] px-4 py-0 text-[12px] text-[rgb(255_255_255/88%)] shadow-[0_8px_24px_rgb(0_0_0/28%)] backdrop-blur-[14px] font-sans transition-[background-color,border-color,color] duration-180 hover:border-[rgb(221_169_194/55%)] hover:bg-[rgb(38_29_38/92%)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#dda9c2] max-[600px]:top-12"
         type="button"
         onClick={() => setVisible(false)}
       >

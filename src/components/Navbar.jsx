@@ -95,7 +95,7 @@ export default function Navbar() {
               className={`interactive-button ${interactiveButtonClasses} group inline-flex h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold text-black transition-colors hover:bg-[#f5d8e4] sm:px-4 md:h-10`}
               data-section-build="type"
             >
-              Let&apos;s talk <span className="inline-block transition-transform duration-[220ms] group-active:translate-x-0.5" aria-hidden="true">→</span>
+              Let&apos;s talk <span className="inline-block transition-transform duration-220 group-active:translate-x-0.5" aria-hidden="true">→</span>
             </a>
             <a
               href="https://github.com/darshan-bhattarai1"
@@ -103,7 +103,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label="GitHub profile"
               title="GitHub profile"
-              className={`interactive-button ${interactiveButtonClasses} grid size-11 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.035] text-white/75 transition-colors hover:border-white/25 hover:bg-white/8 hover:text-white md:size-10`}
+              className={`interactive-button ${interactiveButtonClasses} grid size-12 shrink-0 place-items-center rounded-full border border-white/12 bg-white/[0.035] text-white/75 transition-colors hover:border-white/25 hover:bg-white/8 hover:text-white md:size-10`}
               data-section-build="drag"
             >
               <SiGithub className="size-4" aria-hidden="true" />
