@@ -329,7 +329,6 @@ export default function IntroOverlay() {
             setVisible(false);
           }
         }}
-        aria-hidden="true"
       >
         <div className="absolute inset-0 z-[1] grid place-items-center px-4 max-[600px]:px-0">
           <div className="pointer-events-auto relative z-[3] flex h-[min(56vh,680px)] w-[min(840px,92vw)] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#17181d] [--editor-tilt-x:0deg] [--editor-tilt-y:0deg] shadow-[0_32px_80px_rgb(0_0_0/55%),0_0_0_1px_rgb(255_255_255/10%),inset_0_1px_rgb(255_255_255/10%)] animate-editor-arrive [.is-running_&]:animate-editor-run max-[600px]:h-[52vh] max-[600px]:w-screen max-[600px]:rounded-none">
@@ -339,11 +338,11 @@ export default function IntroOverlay() {
                 <span className="h-[9px] w-[9px] rounded-full bg-[#e7bd60] max-[600px]:h-[7px] max-[600px]:w-[7px]" />
                 <span className="h-[9px] w-[9px] rounded-full bg-[#65b77b] max-[600px]:h-[7px] max-[600px]:w-[7px]" />
               </div>
-              <div className="overflow-hidden text-center text-[11px] whitespace-nowrap text-ellipsis text-[#a4a5ad] [font-family:var(--font-sans)] max-[600px]:text-[9px]">darshan-portfolio / src / App.jsx</div>
+              <div className="overflow-hidden text-center text-[11px] whitespace-nowrap text-ellipsis text-[#a4a5ad] [font-family:var(--font-sans)] max-[600px]:text-[9px]" aria-hidden="true">darshan-portfolio / src / App.jsx</div>
               <button
                 ref={runButtonRef}
                 type="button"
-                className={`inline-flex min-h-[29px] items-center gap-[7px] px-[11px] py-0 border border-[#475347] rounded-[6px] bg-[#283329] text-[#c8efb5] cursor-pointer [font-family:var(--font-sans)] text-[11px] font-semibold transition-[transform,background,box-shadow] duration-100 ${running ? "translate-y-px scale-[0.96] bg-[#3a523b] shadow-[inset_0_2px_4px_rgb(0_0_0/45%)]" : ""}`}
+                className={`pointer-events-auto inline-flex min-h-11 items-center gap-[7px] px-[11px] py-0 border border-[#475347] rounded-[6px] bg-[#283329] text-[#c8efb5] cursor-pointer [font-family:var(--font-sans)] text-[11px] font-semibold transition-[transform,background,box-shadow] duration-100 ${running ? "translate-y-px scale-[0.96] bg-[#3a523b] shadow-[inset_0_2px_4px_rgb(0_0_0/45%)]" : ""}`}
                 onClick={() => {
                   if (running) return;
                   const bounds = runButtonRef.current?.getBoundingClientRect();
@@ -369,7 +368,7 @@ export default function IntroOverlay() {
               </button>
             </div>
             <div className="flex min-h-0 flex-1 max-[600px]:min-h-0 [@media_(max-height:560px)]:min-h-[240px]">
-              <aside className="flex w-[112px] flex-[0_0_112px] flex-col gap-[11px] border-r border-[#292b32] px-[10px] py-[13px] text-[10px] text-[#92949e] [font-family:var(--font-sans)] [&>p]:mb-[5px] [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#737681] [&>p]:tracking-[0.1em] max-[600px]:hidden [@media_(max-height:560px)]:gap-[7px] [@media_(max-height:560px)]:py-[10px]">
+              <aside className="flex w-[112px] flex-[0_0_112px] flex-col gap-[11px] border-r border-[#292b32] px-[10px] py-[13px] text-[10px] text-[#92949e] [font-family:var(--font-sans)] [&>p]:mb-[5px] [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#737681] [&>p]:tracking-[0.1em] max-[600px]:hidden [@media_(max-height:560px)]:gap-[7px] [@media_(max-height:560px)]:py-[10px]" aria-hidden="true">
                 <p>EXPLORER</p>
                 <span className="text-[#c4c5cb]">⌄ &nbsp;darshan-portfolio</span>
                 <span className="pl-[18px]">◧ &nbsp;src</span>
@@ -377,12 +376,12 @@ export default function IntroOverlay() {
                 <span className="pl-[18px]">index.css</span>
               </aside>
               <div className="min-w-0 flex-1">
-                <div className="flex h-[29px] items-center justify-between border-b border-[#292b32] px-[14px] py-0 font-[var(--font-sans)] text-[11px] text-[#dedfe4]">
+                <div className="flex h-[29px] items-center justify-between border-b border-[#292b32] px-[14px] py-0 font-[var(--font-sans)] text-[11px] text-[#dedfe4]" aria-hidden="true">
                   <span>App.jsx</span>
                   <span className="text-[14px] text-[#7d7f88]" aria-hidden="true">×</span>
                 </div>
-                <div className="h-[24px] px-[12px] pt-[6px] font-[var(--font-sans)] text-[10px] text-[#80828c]">src &nbsp;›&nbsp; App.jsx</div>
-                <div className="px-0 pb-[18px] pt-[9px] font-[ui-monospace,SFMono-Regular,Menlo,monospace] text-[clamp(10px,1.12vw,13px)] leading-[1.5] text-[#e8dbce] max-[600px]:text-[clamp(8px,2.5vw,10px)]">
+                <div className="h-[24px] px-[12px] pt-[6px] font-[var(--font-sans)] text-[10px] text-[#80828c]" aria-hidden="true">src &nbsp;›&nbsp; App.jsx</div>
+                <div className="px-0 pb-[18px] pt-[9px] font-[ui-monospace,SFMono-Regular,Menlo,monospace] text-[clamp(10px,1.12vw,13px)] leading-[1.5] text-[#e8dbce] max-[600px]:text-[clamp(8px,2.5vw,10px)]" aria-hidden="true">
                   {codeLines.map((line, index) => (
                     <CodeLine
                       line={line}
@@ -394,7 +393,7 @@ export default function IntroOverlay() {
                 </div>
               </div>
             </div>
-            <div className="flex h-[20px] items-center justify-between bg-[#24262d] px-[12px] py-0 [font-family:var(--font-sans)] text-[9px] text-[#a4a5ad] max-[600px]:text-[8px]">
+            <div className="flex h-[20px] items-center justify-between bg-[#24262d] px-[12px] py-0 [font-family:var(--font-sans)] text-[9px] text-[#a4a5ad] max-[600px]:text-[8px]" aria-hidden="true">
               <span>JavaScript · JSX</span>
               <span>UTF-8</span>
             </div>
