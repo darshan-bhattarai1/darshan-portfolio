@@ -398,7 +398,7 @@ export default function IntroOverlay({ canDismiss = true }) {
               </button>
             </div>
             <div className="flex min-h-0 flex-1 max-[600px]:min-h-0 [@media_(max-height:560px)]:min-h-60">
-              <aside className="flex w-28 flex-[0_0_112px] flex-col gap-2.75 border-r border-[#292b32] px-2.5 py-3.25 text-[10px] text-[#92949e] font-sans [&>p]:mb-1.25 [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#737681] [&>p]:tracking-widest max-[600px]:hidden [@media_(max-height:560px)]:gap-1.75 [@media_(max-height:560px)]:py-2.5" aria-hidden="true">
+              <aside className="flex w-28 flex-[0_0_112px] flex-col gap-2.75 border-r border-[#292b32] px-2.5 py-3.25 text-[10px] text-[#92949e] font-sans [&>p]:mb-1.25 [&>p]:mt-0 [&>p]:text-[9px] [&>p]:text-[#92949e] [&>p]:tracking-widest max-[600px]:hidden [@media_(max-height:560px)]:gap-1.75 [@media_(max-height:560px)]:py-2.5" aria-hidden="true">
                 <p>EXPLORER</p>
                 <span className="text-[#c4c5cb]">⌄ &nbsp;darshan-portfolio</span>
                 <span className="pl-4.5">◧ &nbsp;src</span>
@@ -408,9 +408,9 @@ export default function IntroOverlay({ canDismiss = true }) {
               <div className="min-w-0 flex-1">
                 <div className="flex h-7.25 items-center justify-between border-b border-[#292b32] px-3.5 py-0 font-sans text-[11px] text-[#dedfe4]" aria-hidden="true">
                   <span>App.jsx</span>
-                  <span className="text-[14px] text-[#7d7f88]" aria-hidden="true">×</span>
+                  <span className="text-[14px] text-[#92949e]" aria-hidden="true">×</span>
                 </div>
-                <div className="h-6 px-3 pt-1.5 font-sans text-[10px] text-[#80828c]" aria-hidden="true">src &nbsp;›&nbsp; App.jsx</div>
+                <div className="h-6 px-3 pt-1.5 font-sans text-[10px] text-[#92949e]" aria-hidden="true">src &nbsp;›&nbsp; App.jsx</div>
                 <div className="px-0 pb-4.5 pt-2.25 font-mono text-[clamp(10px,1.12vw,13px)] leading-normal text-[#e8dbce] max-[600px]:text-[clamp(8px,2.5vw,10px)]" aria-hidden="true">
                   {codeLines.map((line, index) => (
                     <CodeLine
