@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --bypass-lock",
     "build": "vite build && node scripts/prerender.mjs && node scripts/generate-seo-assets.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
