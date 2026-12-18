@@ -52,7 +52,7 @@ export default function About() {
         <div className="grid gap-12 py-12 md:py-20">
           <div className="max-w-3xl">
             <p
-              className="mb-5 font-mono text-[10px] tracking-[0.16em] text-white/45 uppercase"
+              className="mb-5 font-mono text-[10px] tracking-[0.16em] text-white/70 uppercase"
               data-reveal
               data-section-build="type"
             >

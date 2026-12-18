@@ -1015,7 +1015,7 @@ function ProjectCard({ project, index, animateBuild = false }) {
         <div className="project-actions mt-5.25 flex flex-wrap gap-4.5">
           <a
             href={`/projects/${project.slug}/`}
-            className="project-action inline-flex items-center gap-2 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
+            className="project-action inline-flex min-h-6 items-center gap-2 py-1 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
           >
             Read the {project.name} case study <span aria-hidden="true">→</span>
           </a>
@@ -1024,7 +1024,7 @@ function ProjectCard({ project, index, animateBuild = false }) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action inline-flex items-center gap-2 text-xs text-white no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
+              className="project-action inline-flex min-h-6 items-center gap-2 py-1 text-xs text-white no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
             >
               {project.linkLabel} <span aria-hidden="true">→</span>
             </a>
@@ -1034,7 +1034,7 @@ function ProjectCard({ project, index, animateBuild = false }) {
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-action project-source inline-flex items-center gap-2 text-xs text-white/60 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
+              className="project-action project-source inline-flex min-h-6 items-center gap-2 py-1 text-xs text-white/75 no-underline [transition:color_250ms_ease] hover:text-(--project-accent)"
             >
               <SiGithub className="size-4" aria-hidden="true" />
               View QR Details System source on GitHub
@@ -1112,7 +1112,7 @@ export default function Projects() {
             href="https://github.com/darshan-bhattarai1"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link text-sm text-white/65 transition-colors hover:text-[#dda9c2]"
+            className="text-link inline-flex min-h-7 items-center py-1 text-sm text-white/65 transition-colors hover:text-[#dda9c2]"
             data-reveal="right"
             data-section-build="type"
             style={{ "--reveal-delay": "160ms" }}
@@ -1155,7 +1155,7 @@ export default function Projects() {
             </p>
             <a
               href="#project-index"
-              className="mt-5.5 inline-flex items-center gap-2.5 text-[13px] text-white/78 no-underline [transition:color_180ms_ease,gap_180ms_ease] hover:gap-3.5 hover:text-[#dda9c2] max-sm:mt-3.5"
+              className="mt-5.5 inline-flex min-h-7 items-center gap-2.5 py-1 text-[13px] text-white/78 no-underline [transition:color_180ms_ease,gap_180ms_ease] hover:gap-3.5 hover:text-[#dda9c2] max-sm:mt-3.5"
               data-section-build="type"
             >
               Browse the project index <span aria-hidden="true">↓</span>
@@ -1195,7 +1195,7 @@ export default function Projects() {
               id="project-search"
               name="project-search"
               autoComplete="off"
-              className="w-full min-w-0 border-0 bg-transparent font-[inherit] text-xs text-white outline-none placeholder:text-white/40"
+              className="min-h-11 w-full min-w-0 border-0 bg-transparent font-[inherit] text-xs text-white outline-none placeholder:text-white/60"
               placeholder="Search projects"
               value={query}
               onChange={(event) => {
@@ -1207,7 +1207,7 @@ export default function Projects() {
         </div>
 
         <p
-          className="my-5 mb-3 font-mono text-[10px] text-white/45"
+          className="my-5 mb-3 font-mono text-[10px] text-white/65"
           aria-live="polite"
           data-section-build="type"
         >
@@ -1249,7 +1249,7 @@ export default function Projects() {
           </nav>
         )}
         <p
-          className="other-projects mt-8.5 flex flex-wrap items-center gap-2.5 font-mono text-[9px] tracking-[0.14em] text-white/46"
+          className="other-projects mt-8.5 flex flex-wrap items-center gap-2.5 font-mono text-[9px] tracking-[0.14em] text-white/65"
         >
           <span
             className="other-projects-label p-0 text-inherit [font:inherit] tracking-[inherit]"

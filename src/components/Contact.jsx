@@ -45,7 +45,7 @@ export default function Contact() {
       <div className={`${sectionContentClasses} mx-auto max-w-300 px-6 py-24 sm:py-32 lg:px-0`}>
         <div className="contact-heading-row flex items-center justify-between gap-5 border-b border-white/12 pb-4 max-[767px]:items-start">
           <p
-            className="contact-open-note m-0 max-[767px]:max-w-[140px] text-right text-[10px] font-semibold tracking-[0.15em] text-white/40 uppercase max-[767px]:leading-[1.6]"
+            className="contact-open-note m-0 max-[767px]:max-w-[140px] text-right text-[10px] font-semibold tracking-[0.15em] text-white/75 uppercase max-[767px]:leading-[1.6]"
             data-reveal="right"
             data-section-build="type"
             style={{ "--reveal-delay": "100ms" }}
@@ -84,7 +84,7 @@ export default function Contact() {
               Have a project or a question? Send me a note and tell me what you
               have in mind.
             </p>
-            <div className="contact-location mt-5 flex flex-wrap items-center gap-2 text-[10px] text-white/47">
+            <div className="contact-location mt-5 flex flex-wrap items-center gap-2 text-[10px] text-white/70">
               <FiMapPin className="text-[13px] text-[#dda9c2]" aria-hidden="true" />
               <span>Pokhara, Nepal</span>
               <span className="text-white/25" aria-hidden="true">
@@ -102,7 +102,7 @@ export default function Contact() {
           data-section-build="type"
           style={{ "--reveal-delay": "220ms" }}
         >
-          <span className="contact-email-caption text-[9px] font-semibold tracking-[0.15em] text-white/45 uppercase">
+          <span className="contact-email-caption text-[9px] font-semibold tracking-[0.15em] text-white/70 uppercase">
             Projects, questions, collaborations
           </span>
           <span className="contact-email-row mt-3 flex items-center justify-between gap-4 max-[767px]:gap-[10px]">
@@ -121,20 +121,20 @@ export default function Contact() {
     >
       <SectionBuildAnimation rootSelector=".contact-footer-scope" />
       <footer
-        className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/70 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
+        className="contact-footer mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-[9px] leading-[1.5] tracking-[0.1em] text-white/85 uppercase max-[767px]:grid-cols-[1fr_auto] max-[767px]:gap-x-[10px] max-[767px]:gap-y-[14px]"
       >
         <p className="m-0" data-section-build="type">
           Full-Stack Developer <span>·</span> Pokhara, Nepal
         </p>
         <div
-          className="contact-social-links inline-flex items-center justify-center gap-[14px]"
+          className="contact-social-links inline-flex items-center justify-center gap-[14px] max-[767px]:gap-1"
           role="group"
           aria-label="Social profiles"
         >
           {socialLinks.map(({ label, href, Icon }) => (
             <a
               key={label}
-              className="contact-social-link inline-flex items-center justify-center text-[14px] text-white/75 [transition:color_200ms_ease,filter_200ms_ease,transform_200ms_ease] [&_svg]:text-[#dda9c2] motion-safe:hover:text-white motion-safe:hover:drop-shadow-[0_0_8px_rgba(221,169,194,0.55)] motion-safe:hover:[transform:translate3d(0,-3px,8px)_scale(1.1)]"
+              className="contact-social-link inline-flex items-center justify-center text-[14px] text-white/75 [transition:color_200ms_ease,filter_200ms_ease,transform_200ms_ease] [&_svg]:text-[#dda9c2] motion-safe:hover:text-white motion-safe:hover:drop-shadow-[0_0_8px_rgba(221,169,194,0.55)] motion-safe:hover:[transform:translate3d(0,-3px,8px)_scale(1.1)] max-[767px]:size-7"
               href={href}
               target="_blank"
               rel="noopener noreferrer"

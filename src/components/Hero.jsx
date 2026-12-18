@@ -78,7 +78,7 @@ export default function Hero() {
       >
         <div className="max-w-137.5">
           <p
-            className="hero-eyebrow mb-4.25 flex items-center gap-2.25 font-mono text-[9px] tracking-[0.16em] text-white/75 uppercase before:size-1.75 before:shrink-0 before:rounded-full before:bg-[#dda9c2] before:shadow-[0_0_11px_rgb(164_139_255/75%)] before:content-[''] before:animate-[eyebrow-glow_3.2s_ease-in-out_infinite] max-[380px]:gap-1.75 max-[380px]:text-[8px] max-[380px]:tracking-widest motion-reduce:before:animate-none"
+            className="hero-eyebrow mb-4.25 flex items-center gap-2.25 font-mono text-[9px] tracking-[0.16em] text-white/90 uppercase before:size-1.75 before:shrink-0 before:rounded-full before:bg-[#dda9c2] before:shadow-[0_0_11px_rgb(164_139_255/75%)] before:content-[''] before:animate-[eyebrow-glow_3.2s_ease-in-out_infinite] max-[380px]:gap-1.75 max-[380px]:text-[8px] max-[380px]:tracking-widest motion-reduce:before:animate-none"
             data-reveal="down"
             data-section-build="type"
             style={{ "--reveal-delay": "40ms" }}
@@ -149,12 +149,12 @@ export default function Hero() {
       <div
         className="relative z-10 mx-auto flex w-full max-w-260 flex-wrap items-center justify-end gap-x-6 gap-y-4 px-6 pb-7 lg:px-0"
       >
-        <div className="flex shrink-0 items-center gap-5 text-white/80">
+        <div className="flex shrink-0 items-center gap-5 text-white/80 max-sm:gap-1">
           <a
             href="https://www.instagram.com/darshanbhattarai850/?hl=en"
             target="_blank"
             rel="noopener noreferrer"
-            className={iconLinkClasses}
+            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "80ms" }}
@@ -166,7 +166,7 @@ export default function Hero() {
             href="https://www.facebook.com/darshan.bhattarai.892827"
             target="_blank"
             rel="noopener noreferrer"
-            className={iconLinkClasses}
+            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "120ms" }}
@@ -178,7 +178,7 @@ export default function Hero() {
             href="https://github.com/darshan-bhattarai1"
             target="_blank"
             rel="noopener noreferrer"
-            className={iconLinkClasses}
+            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "160ms" }}
@@ -190,7 +190,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/darshan-bhattarai-193016411/"
             target="_blank"
             rel="noopener noreferrer"
-            className={iconLinkClasses}
+            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "200ms" }}
@@ -200,7 +200,7 @@ export default function Hero() {
           </a>
           <a
             href="mailto:darshanbhattarai2007@icloud.com"
-            className={iconLinkClasses}
+            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "240ms" }}
@@ -211,7 +211,7 @@ export default function Hero() {
         </div>
       </div>
       <a
-        className="absolute bottom-8.5 left-1/2 z-3 flex -translate-x-1/2 items-center gap-2.75 font-mono text-[9px] tracking-[0.18em] text-white/46 no-underline max-sm:hidden"
+        className="absolute bottom-8.5 left-1/2 z-3 flex -translate-x-1/2 items-center gap-2.75 font-mono text-[9px] tracking-[0.18em] text-white/70 no-underline max-sm:hidden"
         href="#about"
         aria-label="Scroll to about"
         data-section-build="type"
