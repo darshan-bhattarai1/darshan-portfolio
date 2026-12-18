@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { createResponsiveImageSrcSet } from "../responsiveImageSources.js";
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const modulo = (value, divisor) => ((value % divisor) + divisor) % divisor;
@@ -267,7 +268,7 @@ export default function InfiniteSpiral({
     >
       <div
         className="infinite-spiral__stage absolute inset-0 [transform-style:preserve-3d]"
-        role="list"
+        role="group"
         aria-label="Project gallery"
       >
         {items.map((item, index) => {
@@ -294,7 +295,6 @@ export default function InfiniteSpiral({
               rel={
                 entry.target === "_blank" ? "noopener noreferrer" : undefined
               }
-              role="listitem"
               aria-label={
                 entry.href
                   ? `Visit ${entry.label ?? entry.alt} website`
@@ -304,11 +304,16 @@ export default function InfiniteSpiral({
               <img
                 className="infinite-spiral__image block h-full w-full [-webkit-user-drag:none]"
                 src={entry.src}
+                srcSet={createResponsiveImageSrcSet(
+                  entry.src,
+                  entry.width ?? 1440,
+                )}
+                sizes={`${cardWidth}px`}
                 alt={entry.alt ?? ""}
                 width={entry.width}
                 height={entry.height}
                 draggable={false}
-                loading={index === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 style={{ objectFit: entry.imageFit ?? imageFit }}
               />

@@ -51,6 +51,8 @@ export default function Hero() {
       <div className="pointer-events-none sticky top-0 z-0 h-[80svh] basis-[80svh] shrink-0 mb-[-80svh]">
         <img
           src="/hero-flowers.webp"
+          srcSet="/hero-flowers-360.webp 360w, /hero-flowers-600.webp 600w, /hero-flowers-900.webp 900w, /hero-flowers-1200.webp 1200w, /hero-flowers.webp 1500w"
+          sizes="(max-width: 767px) 100vw, 76vw"
           alt="Purple flowers against softly blurred city lights"
           draggable={false}
           fetchPriority="high"
@@ -76,7 +78,7 @@ export default function Hero() {
       >
         <div className="max-w-137.5">
           <p
-            className="hero-eyebrow mb-4.25 flex items-center gap-2.25 font-mono text-[9px] tracking-[0.16em] text-white/62 uppercase before:size-1.75 before:shrink-0 before:rounded-full before:bg-[#dda9c2] before:content-[''] before:animate-[eyebrow-glow_3.2s_ease-in-out_infinite] max-[380px]:gap-1.75 max-[380px]:text-[8px] max-[380px]:tracking-widest motion-reduce:before:animate-none"
+            className="hero-eyebrow mb-4.25 flex items-center gap-2.25 font-mono text-[9px] tracking-[0.16em] text-white/75 uppercase before:size-1.75 before:shrink-0 before:rounded-full before:bg-[#dda9c2] before:shadow-[0_0_11px_rgb(164_139_255/75%)] before:content-[''] before:animate-[eyebrow-glow_3.2s_ease-in-out_infinite] max-[380px]:gap-1.75 max-[380px]:text-[8px] max-[380px]:tracking-widest motion-reduce:before:animate-none"
             data-reveal="down"
             data-section-build="type"
             style={{ "--reveal-delay": "40ms" }}
@@ -158,7 +160,7 @@ export default function Hero() {
             style={{ "--reveal-delay": "80ms" }}
             aria-label="Instagram"
           >
-            <FaInstagram className="size-4" />
+            <FaInstagram className="size-4" aria-hidden="true" />
           </a>
           <a
             href="https://www.facebook.com/darshan.bhattarai.892827"
@@ -170,7 +172,7 @@ export default function Hero() {
             style={{ "--reveal-delay": "120ms" }}
             aria-label="Facebook"
           >
-            <FaFacebookF className="size-4" />
+            <FaFacebookF className="size-4" aria-hidden="true" />
           </a>
           <a
             href="https://github.com/darshan-bhattarai1"
@@ -182,7 +184,7 @@ export default function Hero() {
             style={{ "--reveal-delay": "160ms" }}
             aria-label="GitHub"
           >
-            <SiGithub className="size-4" />
+            <SiGithub className="size-4" aria-hidden="true" />
           </a>
           <a
             href="https://www.linkedin.com/in/darshan-bhattarai-193016411/"
@@ -194,7 +196,7 @@ export default function Hero() {
             style={{ "--reveal-delay": "200ms" }}
             aria-label="LinkedIn"
           >
-            <FaLinkedin className="size-4" />
+            <FaLinkedin className="size-4" aria-hidden="true" />
           </a>
           <a
             href="mailto:darshanbhattarai2007@icloud.com"
@@ -204,7 +206,7 @@ export default function Hero() {
             style={{ "--reveal-delay": "240ms" }}
             aria-label="Email"
           >
-            <HiOutlineMail className="size-5" />
+            <HiOutlineMail className="size-5" aria-hidden="true" />
           </a>
         </div>
       </div>

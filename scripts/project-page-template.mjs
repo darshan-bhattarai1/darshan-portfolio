@@ -1,5 +1,6 @@
 import { projects } from "../src/projectData.js";
 import { siteIdentity } from "../src/siteIdentity.js";
+import { createResponsiveImageSrcSet } from "../src/responsiveImageSources.js";
 
 export const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (character) => {
@@ -43,6 +44,9 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
   const imageAlt = project.previewAlt ?? `${project.name} project preview`;
   const imageWidth = project.previewWidth ?? 1200;
   const imageHeight = project.previewHeight ?? 630;
+  const imageSrcSet = project.previewImage
+    ? createResponsiveImageSrcSet(project.previewImage, imageWidth)
+    : undefined;
   const projectStack = project.stack ?? project.focus ?? [];
   const projectFacts = [
     ["What", project.description],
@@ -161,7 +165,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
   const projectVisual = project.previewImage
     ? `<figure class="case-study-preview">
           <div class="case-study-browser-bar"><span class="case-study-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${escapeHtml(project.previewLabel ?? project.name)}</span><span class="case-study-browser-live">LIVE</span></div>
-          <img src="${escapeHtml(project.previewImage)}" alt="${escapeHtml(project.previewAlt ?? `${project.name} website preview`)}" width="${project.previewWidth ?? 1440}" height="${project.previewHeight ?? 900}" fetchpriority="high" />
+          <img src="${escapeHtml(project.previewImage)}"${imageSrcSet ? ` srcset="${escapeHtml(imageSrcSet)}" sizes="(max-width: 620px) calc(100vw - 3.25rem), (max-width: 960px) calc(100vw - 6vw), 900px"` : ""} alt="${escapeHtml(project.previewAlt ?? `${project.name} website preview`)}" width="${imageWidth}" height="${imageHeight}" loading="lazy" decoding="async" />
         </figure>`
     : `<div class="case-study-product-visual" aria-hidden="true">
           <div class="case-study-product-shadow"></div>
