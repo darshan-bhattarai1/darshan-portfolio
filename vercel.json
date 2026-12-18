@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "darshanbhattarai.vercel.app"
+        }
+      ],
+      "destination": "https://darshanbhattarai.com.np/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/projects/:slug",

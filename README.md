@@ -17,8 +17,8 @@ Install dependencies with `npm install`, then start the local server with `npm r
 - `npm run build` prerenders the home page and generates a static case-study page for each project in `src/projectData.js`. Project pages remain `noindex, follow` and are excluded from the sitemap; the sitemap contains only the homepage.
 - Case-study sections render only when their content is available. Keep project details factual and omit sections that cannot be verified.
 - A 1200×630 `public/og-image.png` is referenced by the social metadata.
-- The configured canonical origin is `https://darshanbhattarain.com.np`. Confirm that the domain resolves before submitting the sitemap in Search Console.
-- Once the custom domain is live, add it to the Vercel project and configure the intended permanent redirect from the project's `.vercel.app` host. The redirect is intentionally not active yet so preview deployments remain usable.
+- The configured canonical origin is `https://darshanbhattarai.com.np`. Confirm that the domain resolves before submitting the sitemap in Search Console.
+- Vercel permanently redirects the portfolio's legacy `.vercel.app` hostname to the canonical domain. The host-specific rule leaves the `.com.np` domain and preview deployments unaffected.
 
 ## Security
 

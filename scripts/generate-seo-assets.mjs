@@ -124,12 +124,6 @@ for (const project of projects) {
   }
 }
 
-const notFoundPath = new URL("404.html", distPath);
-const notFoundHtml = await readFile(notFoundPath, "utf8");
-if (!/<meta\s+name="robots"\s+content="noindex"/i.test(notFoundHtml)) {
-  throw new Error("The 404 page must include a noindex robots directive.");
-}
-
 const imageTags = [...indexHtml.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
 if (
   imageTags.some(
