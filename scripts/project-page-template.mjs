@@ -234,6 +234,7 @@ export const createProjectPage = (project, { siteUrl, stylesheetLinks }) => {
     <meta name="author" content="Darshan Bhattarai" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <link rel="icon" type="image/x-icon" sizes="48x48 96x96" href="${escapeHtml(siteUrl)}/favicon.ico" />
     <link rel="icon" type="image/png" sizes="144x144" href="${escapeHtml(siteUrl)}/darshan-favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(siteUrl)}/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
