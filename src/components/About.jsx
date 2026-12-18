@@ -133,7 +133,7 @@ export default function About() {
                     .map((project, index, liveProjects) => (
                       <span key={project.slug}>
                         <a
-                          className="text-white underline decoration-white/35 underline-offset-4"
+                          className="inline-flex min-h-6 items-center align-middle text-white underline decoration-white/35 underline-offset-4"
                           href={`/projects/${project.slug}/`}
                         >
                           {project.name}
@@ -145,7 +145,7 @@ export default function About() {
                 <li>
                   Contact: email{" "}
                   <a
-                    className="text-white underline decoration-white/35 underline-offset-4"
+                    className="inline-flex min-h-6 items-center align-middle text-white underline decoration-white/35 underline-offset-4"
                     href="mailto:darshanbhattarai2007@icloud.com"
                   >
                     darshanbhattarai2007@icloud.com

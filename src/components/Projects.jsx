@@ -1168,7 +1168,7 @@ export default function Projects() {
           className="project-toolbar scroll-mt-25 flex flex-wrap items-center justify-between gap-4.5"
         >
           <div
-            className="project-filters flex flex-wrap gap-1.75"
+            className="project-filters flex flex-wrap gap-2"
             role="group"
             aria-label="Filter projects"
           >

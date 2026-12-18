@@ -89,7 +89,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5 max-sm:gap-2">
             <a
               href="#contact"
               className={`interactive-button ${interactiveButtonClasses} group inline-flex h-11 items-center gap-2 rounded-full bg-white px-3.5 text-xs font-semibold text-black transition-colors hover:bg-[#f5d8e4] sm:px-4 md:h-10`}
@@ -111,7 +111,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="mt-2 grid grid-cols-5 gap-1 border-t border-white/8 pt-2 md:hidden">
+        <div className="mt-2 grid grid-cols-5 gap-2 border-t border-white/8 pt-2 md:hidden">
           {links.map(({ label, href }) => (
             <a
               key={label}

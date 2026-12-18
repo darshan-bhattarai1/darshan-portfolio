@@ -127,7 +127,7 @@ export default function Contact() {
           Full-Stack Developer <span>·</span> Pokhara, Nepal
         </p>
         <div
-          className="contact-social-links inline-flex items-center justify-center gap-[14px] max-[767px]:gap-1"
+          className="contact-social-links inline-flex items-center justify-center gap-[14px] max-[767px]:gap-2"
           role="group"
           aria-label="Social profiles"
         >

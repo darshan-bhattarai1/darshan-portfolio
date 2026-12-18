@@ -149,12 +149,12 @@ export default function Hero() {
       <div
         className="relative z-10 mx-auto flex w-full max-w-260 flex-wrap items-center justify-end gap-x-6 gap-y-4 px-6 pb-7 lg:px-0"
       >
-        <div className="flex shrink-0 items-center gap-5 text-white/80 max-sm:gap-1">
+        <div className="flex shrink-0 items-center gap-5 text-white/80 max-sm:gap-2">
           <a
             href="https://www.instagram.com/darshanbhattarai850/?hl=en"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
+            className={`${iconLinkClasses} max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "80ms" }}
@@ -166,7 +166,7 @@ export default function Hero() {
             href="https://www.facebook.com/darshan.bhattarai.892827"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
+            className={`${iconLinkClasses} max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "120ms" }}
@@ -178,7 +178,7 @@ export default function Hero() {
             href="https://github.com/darshan-bhattarai1"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
+            className={`${iconLinkClasses} max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "160ms" }}
@@ -190,7 +190,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/darshan-bhattarai-193016411/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
+            className={`${iconLinkClasses} max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "200ms" }}
@@ -200,7 +200,7 @@ export default function Hero() {
           </a>
           <a
             href="mailto:darshanbhattarai2007@icloud.com"
-            className={`${iconLinkClasses} max-sm:min-h-[44px] max-sm:min-w-[44px] max-sm:justify-center`}
+            className={`${iconLinkClasses} max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center`}
             data-reveal
             data-section-build="drag"
             style={{ "--reveal-delay": "240ms" }}
